@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>She Tends</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FBF7F3">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="She Tends">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23FBF7F3'/%3E%3Ccircle cx='32' cy='32' r='24' fill='none' stroke='%236E7F5F' stroke-width='3'/%3E%3Cpath d='M32 20 C40 26 40 38 32 44 C24 38 24 26 32 20 Z' fill='%23C99FA4'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23FBF7F3'/%3E%3Ccircle cx='32' cy='32' r='24' fill='none' stroke='%236E7F5F' stroke-width='3'/%3E%3Cpath d='M32 20 C40 26 40 38 32 44 C24 38 24 26 32 20 Z' fill='%23C99FA4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Mulish:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FBF7F3;
+  --card:#FFFFFF;
+  --mist:#EFE7E1;
+  --line:#E7DCD4;
+  --ink:#453A40;
+  --soft:#8A7B80;
+  --faint:#B3A6AA;
+  --sage:#6E7F5F;
+  --sage-deep:#55654A;
+  --sage-wash:#EEF1E9;
+  --rose:#C99FA4;
+  --rose-deep:#A97F85;
+  --rose-wash:#F6ECEC;
+  --shadow:0 1px 2px rgba(69,58,64,.05), 0 6px 20px -8px rgba(69,58,64,.10);
+  --radius:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:'Mulish',system-ui,sans-serif;
+  background:var(--paper);
+  color:var(--ink);
+  font-size:15.5px;
+  line-height:1.55;
+  min-height:100dvh;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+.wrap{max-width:520px;margin:0 auto;padding:22px 18px 60px}
+.serif{font-family:'Cormorant Garamond',Georgia,serif}
+.eyebrow{
+  font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--rose-deep);
+}
+.eyebrow.sage{color:var(--sage)}
+
+/* ---------- Header ---------- */
+.brand{
+  display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;
+}
+.brand h1{
+  font-family:'Cormorant Garamond',serif;font-weight:500;font-size:22px;letter-spacing:.06em;
+}
+.brand h1 span{color:var(--sage)}
+.brand .tag{font-size:11px;color:var(--faint);letter-spacing:.08em}
+
+.dayhead{margin-bottom:6px}
+.dayhead h2{
+  font-family:'Cormorant Garamond',serif;font-weight:500;font-size:40px;line-height:1.05;
+}
+.dayhead .date{font-size:13px;color:var(--soft);margin-top:2px}
+.epigraph{
+  font-family:'Cormorant Garamond',serif;font-style:italic;font-size:19px;
+  color:var(--rose-deep);margin:10px 0 4px;
+}
+
+/* progress ring + encouragement */
+.pulse{
+  display:flex;align-items:center;gap:14px;margin:14px 0 18px;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:14px 16px;box-shadow:var(--shadow);
+}
+.ring{flex:0 0 auto;width:58px;height:58px;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring .track{stroke:var(--mist)}
+.ring .arc{stroke:var(--sage);transition:stroke-dashoffset .6s cubic-bezier(.4,0,.2,1)}
+.ring .leaf{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.pulse .msg{font-size:14px;color:var(--soft)}
+.pulse .msg strong{color:var(--ink);font-weight:600}
+.pulse.done{background:var(--sage-wash);border-color:#DCE3D2}
+.pulse.done .msg{color:var(--sage-deep)}
+
+/* ---------- Controls ---------- */
+.daydots{display:flex;gap:6px;justify-content:space-between;margin:16px 0 10px}
+.daydots button{
+  flex:1;border:1px solid var(--line);background:var(--card);color:var(--soft);
+  font-family:'Mulish',sans-serif;font-size:12px;font-weight:700;letter-spacing:.05em;
+  padding:9px 0;border-radius:12px;cursor:pointer;transition:all .18s;
+}
+.daydots button.viewing{border-color:var(--rose);color:var(--rose-deep);background:var(--rose-wash)}
+.daydots button.istoday{border-color:var(--sage);color:var(--sage-deep)}
+.daydots button.istoday.viewing{background:var(--sage-wash);border-color:var(--sage);color:var(--sage-deep)}
+
+.modes{display:flex;background:var(--mist);border-radius:14px;padding:4px;gap:4px;margin-bottom:6px}
+.modes button{
+  flex:1;border:0;background:transparent;color:var(--soft);font-family:'Mulish',sans-serif;
+  font-size:12.5px;font-weight:600;padding:8px 0;border-radius:11px;cursor:pointer;transition:all .18s;
+}
+.modes button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(69,58,64,.12)}
+.modenote{font-size:12.5px;color:var(--soft);font-style:italic;margin:4px 4px 14px;min-height:1em}
+
+.preview-banner{
+  background:var(--rose-wash);border:1px solid #EBD6D6;color:var(--rose-deep);
+  font-size:13px;border-radius:14px;padding:10px 14px;margin-bottom:14px;
+}
+
+/* ---------- Cards ---------- */
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px;margin-bottom:14px;box-shadow:var(--shadow);
+  animation:rise .45s ease both;
+}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  .card{animation:none}
+  .ring .arc{transition:none}
+}
+.card h3{
+  font-family:'Cormorant Garamond',serif;font-weight:600;font-size:21px;margin:4px 0 2px;
+}
+.card .sub{font-size:12.5px;color:var(--soft);margin-bottom:8px}
+.verse{
+  font-family:'Cormorant Garamond',serif;font-size:19px;line-height:1.5;margin:8px 0 6px;
+}
+.verse-ref{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--sage);text-transform:uppercase}
+.thought{font-size:14px;color:var(--soft);margin-top:8px}
+
+details.deeper{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+details.deeper summary{
+  font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--rose-deep);cursor:pointer;list-style:none;
+}
+details.deeper summary::-webkit-details-marker{display:none}
+details.deeper summary::after{content:" +";color:var(--rose)}
+details.deeper[open] summary::after{content:" \2212"}
+details.deeper .deeptext{font-size:14px;color:var(--soft);margin-top:10px;line-height:1.65}
+details.deeper .prayer{
+  font-family:'Cormorant Garamond',serif;font-style:italic;font-size:16.5px;
+  color:var(--sage-deep);margin-top:10px;border-left:2px solid var(--sage-wash);padding-left:12px;
+}
+
+.section-label{
+  font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--faint);margin:18px 4px 8px;
+}
+.section-label:first-of-type{margin-top:4px}
+.gentle-note{
+  font-size:13px;color:var(--soft);font-style:italic;padding:2px 4px 8px;
+}
+
+/* tasks */
+.task{
+  display:flex;gap:12px;align-items:flex-start;background:var(--card);
+  border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin-bottom:8px;
+  transition:background .25s,border-color .25s;
+}
+.task input{position:absolute;opacity:0;pointer-events:none}
+.task .box{
+  flex:0 0 auto;width:22px;height:22px;border:1.5px solid var(--faint);border-radius:8px;
+  margin-top:1px;display:flex;align-items:center;justify-content:center;transition:all .2s;
+  color:transparent;
+}
+.task .box svg{width:13px;height:13px}
+.task .body{flex:1}
+.task .label{font-size:14.5px;font-weight:600;transition:color .25s}
+.task .detail{font-size:12.5px;color:var(--soft);margin-top:2px}
+.task.optional .label{font-weight:500}
+.task.checked{background:var(--sage-wash);border-color:#DCE3D2}
+.task.checked .box{background:var(--sage);border-color:var(--sage);color:#fff}
+.task.checked .label{color:var(--sage-deep);text-decoration:line-through;text-decoration-color:rgba(85,101,74,.4);text-decoration-thickness:1px}
+.task.checked .detail{color:#8B9680}
+.task:not(.disabled){cursor:pointer}
+.task.disabled{opacity:.6}
+.task:not(.disabled):active{transform:scale(.99)}
+.task input:focus-visible + .box{outline:2px solid var(--rose-deep);outline-offset:2px}
+
+.chip{
+  display:inline-block;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:2px;
+}
+.chip.core{background:var(--sage-wash);color:var(--sage-deep)}
+.chip.opt{background:var(--mist);color:var(--soft)}
+
+/* closing shift */
+.roles{margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
+.roles li{list-style:none;font-size:13px;color:var(--soft);padding:3px 0;display:flex;gap:8px}
+.roles li::before{content:"\00B7";color:var(--rose);font-weight:700}
+.minline{font-size:12.5px;color:var(--rose-deep);font-style:italic;margin-top:8px}
+
+/* business next-3 */
+.next3 input{
+  width:100%;border:1px solid var(--line);border-radius:12px;padding:10px 12px;
+  font-family:'Mulish',sans-serif;font-size:14px;color:var(--ink);background:var(--paper);
+  margin-bottom:8px;
+}
+.next3 input:focus{outline:2px solid var(--sage);outline-offset:1px;border-color:var(--sage)}
+.next3 input::placeholder{color:var(--faint)}
+
+/* reflection */
+.reflect textarea{
+  width:100%;min-height:84px;border:1px solid var(--line);border-radius:12px;padding:11px 12px;
+  font-family:'Mulish',sans-serif;font-size:14px;line-height:1.5;color:var(--ink);
+  background:var(--paper);resize:vertical;
+}
+.reflect textarea:focus{outline:2px solid var(--sage);outline-offset:1px;border-color:var(--sage)}
+.btn{
+  border:0;background:var(--sage);color:#fff;font-family:'Mulish',sans-serif;font-weight:700;
+  font-size:13.5px;letter-spacing:.03em;padding:11px 20px;border-radius:12px;cursor:pointer;
+  margin-top:10px;transition:background .2s;
+}
+.btn:hover{background:var(--sage-deep)}
+.btn.saved{background:var(--rose-deep)}
+details.past{margin-top:12px}
+details.past summary{font-size:12.5px;color:var(--faint);cursor:pointer}
+details.past .entry{border-left:2px solid var(--mist);padding:6px 0 6px 12px;margin-top:8px}
+details.past .entry .d{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--rose-deep);text-transform:uppercase}
+details.past .entry .q{font-size:12px;color:var(--faint);font-style:italic}
+details.past .entry .t{font-size:13.5px;color:var(--soft);margin-top:2px;white-space:pre-wrap}
+
+/* ---------- Morning gate ---------- */
+.gate{
+  position:fixed;inset:0;background:var(--paper);z-index:50;overflow-y:auto;
+  display:flex;flex-direction:column;align-items:center;
+  animation:fadein .5s ease both;
+}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.gate-inner{max-width:440px;width:100%;padding:56px 26px 48px;text-align:center}
+.gate .greet{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:34px;line-height:1.15}
+.gate .gdate{font-size:13px;color:var(--soft);margin-top:6px;margin-bottom:26px}
+.gate .gverse{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:22px 20px;text-align:left;margin-bottom:22px;
+}
+.gate .steps{text-align:left;margin-bottom:20px}
+.gate .steps .task{background:transparent;border-color:var(--line)}
+.gate .intent{width:100%;text-align:left;margin-bottom:26px}
+.gate .intent label{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--rose-deep)}
+.gate .intent input{
+  width:100%;margin-top:8px;border:0;border-bottom:1.5px solid var(--line);background:transparent;
+  font-family:'Cormorant Garamond',serif;font-style:italic;font-size:20px;color:var(--ink);
+  padding:6px 2px;border-radius:0;
+}
+.gate .intent input:focus{outline:none;border-bottom-color:var(--sage)}
+.gate .intent input::placeholder{color:var(--faint)}
+.begin{
+  border:0;background:var(--ink);color:var(--paper);font-family:'Mulish',sans-serif;
+  font-weight:700;font-size:14px;letter-spacing:.06em;padding:15px 38px;border-radius:999px;
+  cursor:pointer;transition:transform .15s,background .2s;
+}
+.begin:hover{background:var(--sage-deep)}
+.begin:active{transform:scale(.98)}
+.gate .skip{display:block;margin:14px auto 0;background:none;border:0;color:var(--faint);font-size:12.5px;cursor:pointer;font-family:'Mulish',sans-serif}
+
+.intent-echo{
+  font-family:'Cormorant Garamond',serif;font-style:italic;font-size:18px;color:var(--sage-deep);
+  background:var(--sage-wash);border-radius:14px;padding:10px 16px;margin-bottom:14px;
+}
+.footer{
+  text-align:center;font-size:11.5px;color:var(--faint);margin-top:34px;letter-spacing:.04em;
+}
+.footer .serif{font-size:14px;font-style:italic;color:var(--soft)}
+</style>
+</head>
+<body>
+
+<div id="gate-root"></div>
+<div class="wrap">
+  <header class="brand">
+    <h1>She Tends<span>.</span></h1>
+    <div class="tag">a stewardship dashboard</div>
+  </header>
+  <main id="app"></main>
+  <div class="footer">
+    <div class="serif">safe, sanitary, functional, recoverable — and loved.</div>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   SHE TENDS — a personal operating dashboard
+   ---------------------------------------------------------------------
+   ALL EDITABLE CONTENT LIVES IN THIS TOP SECTION.
+   Verses below use the World English Bible (public domain; "Yahweh"
+   rendered as "the LORD"). To use another translation's wording,
+   replace the `text` of any verse with the wording from your own
+   Bible app.
+   ===================================================================== */
+
+const EPIGRAPHS = {
+  0:"A day to be kept, not to keep up.",
+  1:"Begin gently. Reset, don\u2019t rescue.",
+  2:"Light by design.",
+  3:"Halfway, and holding.",
+  4:"Light by design.",
+  5:"Close the week with care.",
+  6:"One project, not the whole house."
+};
+
+const DEVOTIONALS = [
+  {ref:"Colossians 3:23", text:"Whatever you do, work heartily, as for the Lord, and not for men.",
+   thought:"The laundry, the deadlines, the dishes — none of it is small when it is offered. Work done in love has an audience of One, and He is easy to please.",
+   deeper:"Most of a woman\u2019s tending is invisible. Nobody inspects the folded towels, applauds the packed lunches, or notices that the sink was emptied again. Paul\u2019s words to household servants in Colossae land squarely here: work \u201Cas for the Lord\u201D is work that keeps its meaning even when no one is watching. That changes the question you carry through the day. Not \u201Cdid anyone see this?\u201D or even \u201Cdid I finish everything?\u201D but \u201Cwas this offered?\u201D An offered task can be small, interrupted, or imperfect and still be whole. The wiping of a counter becomes liturgy when it\u2019s done with a lifted heart. You are not performing for an audience that keeps score; you are serving a Master who already delights in you.",
+   prayer:"Lord, receive the unseen work of my hands today as worship, and quiet my need to have it noticed."},
+  {ref:"Matthew 25:21", text:"Well done, good and faithful servant. You have been faithful over a few things; I will set you over many things.",
+   thought:"Faithfulness is measured in a few things, not all things. Today\u2019s few are enough.",
+   deeper:"Notice what the master praises in the parable: not the size of the return, but the faithfulness of the servant. \u201CYou have been faithful over a few things.\u201D A few. Not everything, everywhere, all at once. The servant wasn\u2019t responsible for the whole estate — only the portion placed in his hands. You have a portion too: this home, these people, this body, this work, this day. The temptation is to grade yourself against an imaginary woman who tends all of it flawlessly and simultaneously. But she doesn\u2019t exist, and she isn\u2019t the standard. The standard is faithfulness with what was actually entrusted to you today — a few things, tended well, released at bedtime.",
+   prayer:"Father, help me tend my portion and stop auditioning for someone else\u2019s."},
+  {ref:"Luke 16:10", text:"He who is faithful in a very little is faithful also in much.",
+   thought:"A wiped counter, a kept bedtime, one finished task — little things are the training ground of a trustworthy heart.",
+   deeper:"We tend to sort our days into things that matter and things that merely have to get done. Jesus refuses the sorting. In His economy, the very little and the very much are made of the same material: trust. Every small kept promise — the load of laundry actually put away, the ten-minute walk actually taken, the bedtime story actually read — is quietly forming you into a person who can be trusted with more. This reframes the ordinary Tuesday. It isn\u2019t filler between the important parts of your life. It is the curriculum. And on the days when \u201Cvery little\u201D is all you have to give, take heart: very little is precisely where faithfulness lives.",
+   prayer:"Jesus, teach me to honor the small things instead of resenting them."},
+  {ref:"Psalm 127:1\u20132", text:"Unless the LORD builds the house, they who build it labor in vain\u2026 for so he gives sleep to his loved ones.",
+   thought:"You are not the load-bearing wall of your home; God is. Rest is not falling behind — it is a gift He gives on purpose.",
+   deeper:"This psalm was written for builders and watchmen — people whose vigilance felt indispensable. Sound familiar? It is easy to live as if the household stands because you hold it up: as if one unwatched evening, one unplanned week, one nap taken instead of a task completed would bring it down. The psalmist says the anxious math is backwards. The house stands because the LORD builds it; the city is safe because the LORD watches it. Your effort is real and it matters, but it is participation, not foundation. And then the tender closing line: He gives sleep to His loved ones. Sleep — the most unproductive thing you do — is named as a gift of love. Receiving rest is an act of theology. It declares who is actually holding everything together.",
+   prayer:"Lord, You are the keeper of this house. Let me work from rest, not for it."},
+  {ref:"Zechariah 4:10", text:"Indeed, who despises the day of small things?",
+   thought:"Ten minutes of movement, one load of laundry, one small step forward. Heaven does not despise small; it delights in it.",
+   deeper:"When this word came, God\u2019s people were rebuilding the temple — and it looked pathetic. The old-timers wept because the new foundation couldn\u2019t compare to the glory they remembered. Into that discouragement God asks His piercing question: who despises the day of small things? Usually, the answer is: we do. We despise the ten-minute workout because it isn\u2019t the transformation. We despise the one finished task because it isn\u2019t the cleared list. We despise the modest step because it isn\u2019t the arrival. But God watched that unimpressive foundation with joy, because He knew what it would become. He watches your small days the same way. Small is not the opposite of significant. Small is how significant things begin.",
+   prayer:"God, give me Your eyes for small beginnings — in my home, my work, and myself."},
+  {ref:"Galatians 6:9", text:"Let\u2019s not be weary in doing good, for we will reap in due season if we don\u2019t give up.",
+   thought:"Seasons of unseen tending come before every harvest — in a home, a marriage, a child. Keep sowing gently.",
+   deeper:"Paul writes to people who are tired of doing good — which means tiredness in well-doing is normal enough to need scripture. Notice he doesn\u2019t say the weariness is a sign you\u2019re doing it wrong. Farming is his picture, and farming is mostly unglamorous repetition: the same rows, the same watering, the same weeks where nothing visible happens. The harvest comes \u201Cin due season\u201D — a season you don\u2019t control and can\u2019t rush. Much of motherhood, marriage, and honest work is sowing into ground that shows nothing yet. The child\u2019s character, the marriage\u2019s depth, the venture\u2019s fruit — these ripen on God\u2019s calendar. Your job is not to force the season. Your job is not to quit the field.",
+   prayer:"Father, sustain me through the sowing weeks, and guard my heart from despising the wait."},
+  {ref:"Matthew 11:28", text:"Come to me, all you who labor and are heavily burdened, and I will give you rest.",
+   thought:"The invitation is not \u201Cfinish first, then come.\u201D Come tired. Come mid-list. Rest is offered, not earned.",
+   deeper:"Read the invitation slowly and notice who it\u2019s addressed to: the laboring and the heavy-laden. Not the caught-up. Not the ones who\u2019ve earned a break by clearing the list. Jesus deliberately calls the people who are still mid-mess — which means the prerequisite for coming to Him is the very tiredness you keep treating as disqualification. So much of the guilt you carry runs on an unspoken rule: rest must be deserved, and you haven\u2019t deserved it yet. Jesus never made that rule. His rest is a gift given at the point of burden, not a wage paid at the point of completion. You can stop tonight with things undone and still be welcomed, still be pleasing, still be His.",
+   prayer:"Jesus, I come tired and mid-list. Give me the rest You promised, not the rest I think I must earn."},
+  {ref:"Proverbs 16:3", text:"Commit your deeds to the LORD, and your plans shall succeed.",
+   thought:"Hold the plan with open hands. He can establish in a quiet season what striving could not build in a busy one.",
+   deeper:"There is a difference between making a plan and gripping one. This proverb blesses the planner — the schedule, the rhythm, the list are all good tools — but it locates the outcome somewhere other than your grip. \u201CCommit\u201D is a rolling word in Hebrew: roll your works onto the LORD, the way you\u2019d roll a burden off your own shoulders onto stronger ones. A committed plan can flex when a child gets sick, when the week goes sideways, when the season changes — because its success was never resting on your ability to execute it perfectly. Hold today\u2019s plan the way you\u2019d hold something on loan: attentively, gratefully, and loosely.",
+   prayer:"Lord, I roll today\u2019s plans onto You. Establish what should stand, and let me release what shouldn\u2019t."},
+  {ref:"Psalm 90:17", text:"Let the favor of the Lord our God be on us. Establish the work of our hands for us.",
+   thought:"You do the tending; He does the establishing. That division of labor is good news for tired hands.",
+   deeper:"Moses — shepherd, leader, keeper of a wandering people — prays this at the end of a psalm about how short and fragile human life is. His conclusion isn\u2019t \u201Cso work harder while you can.\u201D It\u2019s a request: establish the work of our hands. To establish means to make it last, to make it count, to give it a permanence our own strength can\u2019t supply. That is not something you can do to your own work, no matter how many hours you give it. You can plant, clean, teach, build, and love — but lasting significance is conferred, not manufactured. Which means the pressure to make everything matter by sheer effort was never yours to carry. Do today\u2019s work; ask God to establish it; go to bed.",
+   prayer:"Establish the work of my hands today, Lord — and let me leave the lasting to You."},
+  {ref:"1 Peter 4:10", text:"As each has received a gift, employ it in serving one another, as good managers of the grace of God in its various forms.",
+   thought:"Your gifts are grace passing through your hands. Steward them; do not be owned by them.",
+   deeper:"Peter calls believers \u201Cmanagers of the grace of God in its various forms\u201D — stewards, not owners. A steward manages what belongs to someone else, which carries two freedoms. First, the gift is real: your skills, your creativity, your capacity to teach and make and organize are grace with your name on it, meant to be used. But second, a steward is never enslaved to the estate. When a gift becomes an owner — when the craft, the side venture, or the reputation starts demanding every spare minute and every free thought — stewardship has flipped into servitude. The manager sets hours; the estate doesn\u2019t. Using your gifts within boundaries isn\u2019t burying the talent. It\u2019s managing it wisely for the One it belongs to.",
+   prayer:"God, let me hold my gifts as a steward — used gladly, bounded wisely, owned by no one but You."},
+  {ref:"Ecclesiastes 3:1", text:"For everything there is a season, and a time for every purpose under heaven.",
+   thought:"Not everything can grow at once. Some things are meant only to be maintained this season — and that is obedience, not neglect.",
+   deeper:"The famous poem that follows this verse pairs opposites: planting and plucking up, keeping and casting away, embracing and refraining. The wisdom isn\u2019t that all these things happen — it\u2019s that they don\u2019t happen at the same time. There is a season for each. Modern life quietly teaches the opposite: that every area — career, home, health, family, ventures, self — should be in a growth phase simultaneously, and that anything merely maintained is being failed. Ecclesiastes disagrees. Choosing which few things grow this season, and letting the rest simply be tended, is not settling. It is the very shape of wisdom. A garden where everything blooms at once exists only in catalogs.",
+   prayer:"Father, show me what this season is for — and give me peace about everything it isn\u2019t for."},
+  {ref:"Psalm 118:24", text:"This is the day that the LORD has made. We will rejoice and be glad in it.",
+   thought:"This day was made — assigned, portioned, given. You do not have to wring meaning out of it; the meaning came included.",
+   deeper:"We usually treat a day as raw material: an empty container whose worth depends on how much we manage to pack into it. The psalmist sees it differently. This day was made — authored, measured, and handed to you with intention, before you accomplished anything in it. Its meaning came included. That\u2019s why rejoicing is possible even on an ordinary or difficult day: the gladness isn\u2019t a verdict on your productivity, it\u2019s a response to a gift. You will still work today, and some of it will go well and some won\u2019t. But the day itself is already good, already purposed, already His. You get to live in it, not justify it.",
+   prayer:"Lord, thank You for making this day. Help me receive it before I try to conquer it."},
+  {ref:"Lamentations 3:22\u201323", text:"His compassion doesn\u2019t fail. They are new every morning. Great is your faithfulness.",
+   thought:"Yesterday\u2019s undone list did not follow you here. Mercy is new, the day is new — begin new.",
+   deeper:"These may be the most hopeful words in scripture, and they were written in the rubble. Jeremiah composed them while his city lay in ruins — not on a good morning, but on the worst one. That setting matters: new-every-morning mercy is not a sentiment for people whose lives are going smoothly. It is survival truth for people surrounded by evidence of what went wrong. Whatever yesterday held — the snapped words, the skipped workout, the list that lost — it does not get to write today\u2019s opening line. Mercy does. God\u2019s compassions were restocked overnight, without your help, while you slept. The only thing carried forward is His faithfulness. Begin from there.",
+   prayer:"Merciful God, I receive this morning\u2019s fresh mercy and leave yesterday where it belongs."},
+  {ref:"Matthew 6:34", text:"Therefore don\u2019t be anxious for tomorrow, for tomorrow will be anxious for itself.",
+   thought:"Today only asks for today. Tomorrow\u2019s tasks have not been assigned yet, and worrying is not a form of preparation.",
+   deeper:"Jesus\u2019 logic here is almost playful: tomorrow is perfectly capable of worrying about itself — it doesn\u2019t need your help. The anxiety that exhausts you most is rarely about the day you\u2019re in; it\u2019s the pre-carrying of days that haven\u2019t arrived. The mental rehearsal of next week\u2019s schedule, next month\u2019s decisions, next season\u2019s unknowns — all of it feels responsible, like preparation. But worry prepares nothing. It only spends today\u2019s limited strength on a day God hasn\u2019t issued yet, and when that day comes, it will come with its own portion of grace attached — grace that is never dispensed in advance. Manna fell daily for a reason. Today\u2019s bread is here. Tomorrow\u2019s will be, too, when tomorrow is.",
+   prayer:"Jesus, gather my scattered thoughts back into today, where Your grace is already waiting."},
+  {ref:"Proverbs 14:1", text:"Every wise woman builds her house, but the foolish one tears it down with her own hands.",
+   thought:"Building looks like patience, boundaries, and stopping on time just as much as it looks like effort.",
+   deeper:"It\u2019s tempting to read this proverb as a call to do more — the wise woman builds, so build harder. But watch what actually tears the house down in the second half: her own hands. Not laziness. Hands. Activity itself, misdirected, can dismantle a home — the overcommitment that leaves no margin for the people in it, the striving that turns a haven into a job site, the standard so high that everyone living under it feels like a problem. Building is often quieter than it looks: the boundary held, the good-enough accepted, the evening protected, the harsh word swallowed. Some days the wisest construction work you can do is to put the tools down on time.",
+   prayer:"Lord, make my hands builders today — and show me when the most building thing is to stop."},
+  {ref:"Psalm 46:10", text:"Be still, and know that I am God.",
+   thought:"Stillness is not the absence of responsibility. It is the practice of remembering who actually holds everything up.",
+   deeper:"The command comes in a psalm about earthquakes, roaring waters, and nations in uproar — not a quiet spa morning. \u201CBe still\u201D is spoken into chaos, and the Hebrew carries the sense of \u201Clet go, cease striving, drop your hands.\u201D It is addressed to people who are white-knuckling outcomes. Stillness, then, isn\u2019t an aesthetic or a luxury for less busy women. It is a discipline of dethronement: for one moment, you stop being the one holding it all together, because you never actually were. The knowing follows the stilling — not the other way around. You will not think your way into trusting that He is God while running at full speed. You stop first. Then you remember.",
+   prayer:"God, I drop my hands for this moment. You are God; I am not; and that is very good news."},
+  {ref:"Micah 6:8", text:"What does the LORD require of you, but to act justly, to love mercy, and to walk humbly with your God?",
+   thought:"The requirement list is shorter than your to-do list. Justice, mercy, humility — everything else is stewardship, not scorekeeping.",
+   deeper:"Micah\u2019s question comes after a spiral familiar to any conscientious heart: what would be enough? Thousands of rams? Rivers of oil? The escalating offers all miss the point, and the answer lands with almost shocking simplicity. God\u2019s actual requirement has three items, and none of them is \u201Ca spotless house,\u201D \u201Ca thriving side business,\u201D or \u201Ca perfectly balanced week.\u201D Act justly — do right by the people in front of you. Love mercy — toward them and, yes, toward yourself. Walk humbly — stay close, stay dependent, stay honest. Everything else on your list is real work worth tending, but it is stewardship, not the exam. You could fail to finish today\u2019s tasks and still fully meet today\u2019s requirement.",
+   prayer:"LORD, let me do justice, love mercy, and walk humbly today — and let that be enough, because You said it is."},
+  {ref:"1 Thessalonians 4:11", text:"Make it your ambition to lead a quiet life, and to do your own business, and to work with your own hands.",
+   thought:"A quiet, faithful life is not a small ambition. It is the assignment.",
+   deeper:"Paul yokes two words we usually treat as opposites: ambition and quiet. Aspire — strive, aim, be ambitious — to live quietly, mind your own affairs, work with your hands. In a culture that measures a life by its visibility, this is almost subversive. The quiet life is not the consolation prize for women who couldn\u2019t manage something bigger. It is a target worth aiming at: a household tended, work done honestly, people loved steadily, a soul at peace. Nothing about that is passive; it takes more discipline to build quiet faithfulness than to chase noise. If your day was ordinary today — meals made, work done, people cared for, nothing remarkable — you did not fall short of the ambition. You hit it.",
+   prayer:"Father, make me ambitious for the quiet things: faithfulness, steadiness, and a peaceful home."}
+];
+
+const PARENTING = [
+  "Ten minutes of \u201Cyes time\u201D: let your child pick the game and follow their lead without steering.",
+  "Little hands think sock-matching is a game. Let the chore be the activity.",
+  "One big-hearted question at supper: \u201CWhat was the funniest thing today?\u201D",
+  "Connection before correction — two minutes of warmth makes cooperation twice as likely.",
+  "Sibling squabble strategy: separate the objects, not just the kids. Two bins, two zones.",
+  "Rupture, then repair: \u201CMama was frustrated, and I\u2019m sorry. I love you\u201D teaches more than a perfect day would.",
+  "Let a little one \u201Cwash\u201D plastic dishes in an inch of water while you cook.",
+  "Ask your child to teach you something. Kids stand taller when they get to be the expert.",
+  "Take a noticing walk: find three colors, two sounds, one bug.",
+  "Independent play grows with practice. Twenty minutes apart is a skill, not a rejection.",
+  "Big feelings at little ages are developmentally right on time. Calm is caught, not taught.",
+  "Watch them play for sixty seconds and just memorize it. No phone, no photo.",
+  "Give closing-shift jobs playful names — trash collector, sock detective, bin boss.",
+  "One-on-one beats all-together: five minutes each, alone, counts double.",
+  "Read the same favorite book again. Repetition is how little brains fall in love with words.",
+  "A help-task done badly by a child was still done. Praise the helping, not the result.",
+  "Reunion ritual: hug first, snack second, talk third. Transitions go smoother with a rhythm.",
+  "Your children need dependable windows of you — not a continuously available you."
+];
+
+const MARRIAGE = [
+  "Send a mid-afternoon text with one specific appreciation — not logistics.",
+  "Ask about his latest project like a fan, not a manager.",
+  "Protect the last thirty minutes tonight: phones down, couch shared.",
+  "Ask him: \u201CWhat\u2019s something you\u2019re looking forward to this month?\u201D",
+  "Quietly do one of his small tasks today, without announcing it.",
+  "Thank him for something he does so routinely it has become invisible.",
+  "Plan the weekend together for five minutes — shoulder to shoulder, not memo to memo.",
+  "Greet before informing. Warmth first, logistics second.",
+  "A real hug — longer than feels efficient — resets more than you\u2019d think.",
+  "Ask: \u201CWhat would make this week easier for you?\u201D",
+  "His hobby nights aren\u2019t lost evenings. His rest counts as time well kept, and so does yours.",
+  "Compliment him in front of the kids.",
+  "\u201CRemember when\u2026\u201D is a five-minute date. Revisit a good memory tonight.",
+  "Supporting each other\u2019s ventures doesn\u2019t mean running them. Cheer from your own lane.",
+  "Trade tired summaries for one honest sentence about your inner day.",
+  "Put one couple night on the calendar before the week fills it in for you.",
+  "Laugh on purpose — a funny video, an inside joke, a shared eye-roll.",
+  "Pray for him for one minute today, before correcting anything."
+];
+
+const ENCOURAGEMENTS = [
+  "Maintenance is productive today.",
+  "A ten-minute version keeps the rhythm intact.",
+  "A missed task moves forward; it does not multiply.",
+  "The house only needs to be safe, sanitary, functional, and recoverable.",
+  "Your children needing you is not an interruption.",
+  "Finishing one planned task beats starting three new ones.",
+  "Rest is part of responsible stewardship.",
+  "A transition between roles is legitimate.",
+  "You do not earn the right to stop by finishing everything.",
+  "Not everything can be in a growth season at once.",
+  "Good enough, on purpose, is the goal.",
+  "Protected evenings protect everything else."
+];
+
+const REFLECT_PROMPTS = [
+  "What did I complete today?",
+  "What made today harder than expected?",
+  "Where did I show up well today?",
+  "What can be released instead of carried into tomorrow?",
+  "What is tomorrow\u2019s most important starting point?",
+  "Was today\u2019s plan realistic — and if not, what should move?",
+  "What is one small thing I\u2019m grateful for from today?"
+];
+
+const SAT_ZONES = [
+  "1st Saturday: baseboards & molding — one zone only",
+  "2nd Saturday: tubs, showers & bathroom floors",
+  "3rd Saturday: kids\u2019 rooms — under-bed check & outgrown-item bins",
+  "4th Saturday: refrigerator, pantry, or another catch-all zone"
+];
+
+/* ---------------------------------------------------------------------
+   TASKS
+   modes: n = normal, b = busy, s = survival
+   core: counts toward the "done enough" ring
+   section: morning | day | evening
+   ------------------------------------------------------------------- */
+
+const MORNING_TASKS = [
+  {id:"m-water", label:"Drink a full glass of water", modes:"nbs", core:false, section:"morning", optional:false},
+  {id:"m-move", label:"Two minutes of gentle movement", detail:"Stretch, step outside, or just breathe deep and slow.", modes:"nbs", core:false, section:"morning", optional:false}
+];
+
+const TASKS = {
+  0:[ // Sunday
+    {id:"sun-meal", label:"Plan five dinners & place the grocery order", detail:"15 minutes — decide, don\u2019t prepare. Leave two nights flexible.", modes:"nb", core:true, section:"day"},
+    {id:"sun-walk", label:"Optional family walk or outside play", modes:"n", core:false, section:"day", optional:true}
+  ],
+  1:[ // Monday
+    {id:"mon-laundry", label:"Wash & put away the kids\u2019 clothes", modes:"nbs", core:true, section:"day"},
+    {id:"mon-bath", label:"Bathroom sinks & toilets", modes:"nbs", core:true, section:"day"},
+    {id:"mon-vac", label:"Vacuum high-traffic floors", modes:"nb", core:true, section:"day"},
+    {id:"mon-drop", label:"Clear the island & drop zones", detail:"Short work breaks, not a four-hour session.", modes:"n", core:false, section:"day", optional:true},
+    {id:"mon-prep", label:"15-minute food prep", detail:"Wash fruit, portion snacks, thaw the next meat, confirm tomorrow\u2019s meal.", modes:"nb", core:false, section:"day"},
+    {id:"mon-workout", label:"30-minute strength workout", detail:"Fallback: ten minutes still keeps the appointment.", modes:"nb", core:true, section:"day"},
+    {id:"mon-biz", label:"Business block \u00B7 8:30\u201310:00", detail:"Creation & deeper project work. No house project afterward.", modes:"nb", core:true, section:"evening"}
+  ],
+  2:[ // Tuesday
+    {id:"tue-laundry", label:"Urgent laundry only, if truly needed", modes:"nbs", core:false, section:"day", optional:true},
+    {id:"tue-walk", label:"Bonus: 10\u201320 minute lunch walk", detail:"A bonus, not a requirement.", modes:"n", core:false, section:"day", optional:true}
+  ],
+  3:[ // Wednesday
+    {id:"wed-laundry", label:"Wash & put away adult clothes", modes:"nbs", core:true, section:"day"},
+    {id:"wed-bedroom", label:"10-minute bedroom reset while putting clothes away", modes:"n", core:false, section:"day", optional:true},
+    {id:"wed-walk", label:"20\u201330 minute brisk walk", detail:"Lunch or right after work. Ten minutes counts on a hard day.", modes:"nb", core:true, section:"day"},
+    {id:"wed-biz", label:"Business block \u00B7 8:30\u20139:45", detail:"Finishing, listing, admin. Stop at the set time — even mid-project.", modes:"n", core:true, section:"evening"}
+  ],
+  4:[ // Thursday
+  ],
+  5:[ // Friday
+    {id:"fri-towels", label:"Wash towels (and bedding when needed)", modes:"nbs", core:true, section:"day"},
+    {id:"fri-mop", label:"Spray-mop kitchen & main living areas", detail:"Keep the whole house block to 30\u201345 minutes.", modes:"nb", core:true, section:"day"},
+    {id:"fri-move", label:"30-minute workout, stroller walk, or active family outing", detail:"Fallback: ten minutes still counts.", modes:"nb", core:true, section:"day"},
+    {id:"fri-couple", label:"Couple night — Friday or Saturday, pick one", modes:"nb", core:false, section:"evening", optional:true}
+  ],
+  6:[ // Saturday
+    {id:"sat-project", label:"One 45-minute home project", detail:"", modes:"n", core:false, section:"day", optional:true},
+    {id:"sat-biz", label:"Optional 90-minute business block", detail:"Week A only, with uninterrupted childcare. A bonus, never a requirement.", modes:"n", core:false, section:"day", optional:true},
+    {id:"sat-backup", label:"Missed-workout backup, if the week needs it", modes:"nb", core:false, section:"day", optional:true}
+  ]
+};
+
+const DAY_NOTES = {
+  0:{day:"Church, family lunch, and recovery come first.", evening:"Protect the end of the evening for your husband."},
+  1:{},
+  2:{day:"Office-day minimum only. This near-empty list is the plan working, not you slacking.", evening:"Protect the evening together — or rest, if he\u2019s out. At most 30 minutes of low-energy business admin, never a required block."},
+  3:{},
+  4:{day:"Office-day minimum only. Sports and hobby nights fit here without breaking anything.", evening:"Protect the end of the evening when he\u2019s home."},
+  5:{},
+  6:{day:"Events and family plans take priority today.", evening:"Protect this evening if Friday wasn\u2019t your couple night."}
+};
+
+const CLOSING_SHIFT = {
+  label:"Family closing shift \u00B7 10\u201315 minutes",
+  detail:"After supper, before baths or TV. Stop when the timer ends — the goal is an easier tomorrow, not a finished house.",
+  roles:[
+    "Husband — dishes & the kitchen sink",
+    "You — island & drop zones, wipe counters, quick vacuum pass",
+    "Big kid — toys, clothes & trash",
+    "Little one — toys into broad bins, with a grown-up"
+  ],
+  minline:"Tired-day minimum: dishes, trash, obvious food messes, five minutes of pickup."
+};
+
+const MODE_NOTES = {
+  n:"",
+  b:"Busy week: Monday\u2019s business block stays, extras step back, two workouts is plenty.",
+  s:"Survival week: dishes, laundry, trash, bathrooms, food-safe floors. Everything else is paused — and the pause is not failure."
+};
+
+/* =====================================================================
+   APP LOGIC — you shouldn't need to edit below this line
+   ===================================================================== */
+
+const DAY_NAMES = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const DAY_LETTERS = ["S","M","T","W","T","F","S"];
+const SECTION_TITLES = {morning:"Morning", day:"Through the day", evening:"Evening"};
+const $ = (sel,root=document)=>root.querySelector(sel);
+
+function todayISO(){
+  const d = new Date();
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+}
+function daySeed(){
+  const d = new Date();
+  return Math.floor((d - new Date(d.getFullYear(),0,0)) / 86400000) + d.getFullYear();
+}
+function pick(pool, offset=0){ return pool[(daySeed()+offset) % pool.length]; }
+
+const store = {
+  get(k, fallback){ try{ const v = localStorage.getItem(k); return v===null ? fallback : JSON.parse(v); }catch(e){ return fallback; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} },
+  del(k){ try{ localStorage.removeItem(k); }catch(e){} }
+};
+
+// state
+let viewDay = new Date().getDay();
+let mode = store.get("st:mode","n");
+const ISO = todayISO();
+
+function checks(){ return store.get("st:checks:"+ISO, {}); }
+function setCheck(id, val){
+  const c = checks(); if(val){ c[id]=true; } else { delete c[id]; }
+  store.set("st:checks:"+ISO, c);
+}
+
+// housekeeping: drop date-scoped keys older than 14 days
+(function cleanup(){
+  try{
+  const cutoff = Date.now() - 14*86400000;
+  const kill = [];
+  for(let i=0;i<localStorage.length;i++){
+    const k = localStorage.key(i);
+    const m = k && k.match(/^st:(checks|intention|gate):(\d{4}-\d{2}-\d{2})$/);
+    if(m && new Date(m[2]+"T00:00:00").getTime() < cutoff) kill.push(k);
+  }
+  kill.forEach(k=>store.del(k));
+  }catch(e){}
+})();
+
+function visibleTasks(dayIdx){
+  const zone = SAT_ZONES[Math.min(Math.ceil(new Date().getDate()/7),4)-1];
+  return MORNING_TASKS.concat(TASKS[dayIdx]||[]).filter(t=>t.modes.includes(mode)).map(t=>{
+    if(t.id==="sat-project") return Object.assign({},t,{detail:zone});
+    return t;
+  });
+}
+function coreIds(dayIdx){
+  const ids = visibleTasks(dayIdx).filter(t=>t.core).map(t=>t.id);
+  ids.push("closing-shift");
+  return ids;
+}
+
+/* ------------ rendering ------------ */
+
+function checkSVG(){
+  return '<svg viewBox="0 0 16 16" fill="none"><path d="M2.5 8.5l3.5 3.5 7-8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+}
+
+function taskHTML(t, checked, disabled){
+  return '<label class="task'+(checked?" checked":"")+(disabled?" disabled":"")+(t.optional?" optional":"")+'" data-task="'+t.id+'">'
+    +'<input type="checkbox"'+(checked?" checked":"")+(disabled?" disabled":"")+'>'
+    +'<span class="box">'+checkSVG()+'</span>'
+    +'<span class="body"><span class="label">'+t.label
+    +(t.core?'<span class="chip core">core</span>':(t.optional?'<span class="chip opt">optional</span>':""))
+    +'</span>'
+    +(t.detail?'<span class="detail" style="display:block">'+t.detail+'</span>':"")
+    +'</span></label>';
+}
+
+function ringHTML(done,total){
+  const C = 2*Math.PI*25;
+  const frac = total? done/total : 0;
+  const off = C*(1-frac);
+  return '<div class="ring"><svg width="58" height="58" viewBox="0 0 58 58">'
+    +'<circle class="track" cx="29" cy="29" r="25" fill="none" stroke-width="4"/>'
+    +'<circle class="arc" cx="29" cy="29" r="25" fill="none" stroke-width="4" stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="'+off+'"/>'
+    +'</svg><span class="leaf"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 4 C17 8 17 16 12 20 C7 16 7 12 12 4 Z" fill="'+(frac>=1?"#6E7F5F":"#C99FA4")+'"/></svg></span></div>';
+}
+
+function devotionalHTML(dev, open){
+  return '<div class="card"><div class="eyebrow sage">Today\u2019s devotional \u00B7 stewardship</div>'
+    + '<div class="verse serif">\u201C'+dev.text+'\u201D</div>'
+    + '<div class="verse-ref">'+dev.ref+'</div>'
+    + '<div class="thought">'+dev.thought+'</div>'
+    + '<details class="deeper"'+(open?' open':'')+'><summary>Go deeper</summary>'
+    + '<div class="deeptext">'+dev.deeper+'</div>'
+    + '<div class="prayer">'+dev.prayer+'</div>'
+    + '</details></div>';
+}
+
+function render(){
+  const app = $("#app");
+  const isToday = viewDay === new Date().getDay();
+  const c = checks();
+  const tasks = visibleTasks(viewDay);
+  const cores = coreIds(viewDay);
+  const doneCores = cores.filter(id=>c[id]).length;
+  const allDone = isToday && doneCores === cores.length && cores.length>0;
+  const dateStr = new Date().toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"});
+  const intention = store.get("st:intention:"+ISO,"");
+
+  let html = "";
+
+  // day heading
+  html += '<div class="dayhead"><h2 class="serif">'+DAY_NAMES[viewDay]+'</h2>'
+       + '<div class="date">'+(isToday?dateStr:"Previewing another day")+'</div>'
+       + '<div class="epigraph">'+EPIGRAPHS[viewDay]+'</div></div>';
+
+  // day dots
+  html += '<div class="daydots">'+DAY_LETTERS.map((L,i)=>
+    '<button data-day="'+i+'" class="'+(i===new Date().getDay()?"istoday ":"")+(i===viewDay?"viewing":"")+'" aria-label="'+DAY_NAMES[i]+'">'+L+'</button>'
+  ).join("")+'</div>';
+
+  // mode toggle
+  html += '<div class="modes">'
+    + '<button data-mode="n" class="'+(mode==="n"?"on":"")+'">Normal</button>'
+    + '<button data-mode="b" class="'+(mode==="b"?"on":"")+'">Busy</button>'
+    + '<button data-mode="s" class="'+(mode==="s"?"on":"")+'">Survival</button>'
+    + '</div><div class="modenote">'+MODE_NOTES[mode]+'</div>';
+
+  if(!isToday){
+    html += '<div class="preview-banner">You\u2019re previewing '+DAY_NAMES[viewDay]+'. Checks live only on today.</div>';
+  }
+
+  // pulse: ring + encouragement / blessing
+  if(isToday){
+    const msg = allDone
+      ? '<strong>The ring is closed. Today was tended.</strong> Everything else is bonus, not debt — you\u2019re free to stop.'
+      : '<strong>'+doneCores+' of '+cores.length+' core</strong> \u00B7 '+pick(ENCOURAGEMENTS,3);
+    html += '<div class="pulse'+(allDone?" done":"")+'">'+ringHTML(doneCores,cores.length)+'<div class="msg">'+msg+'</div></div>';
+  }
+
+  // intention echo
+  if(isToday && intention){
+    html += '<div class="intent-echo">\u201C'+intention+'\u201D</div>';
+  }
+
+  // devotional card
+  html += devotionalHTML(pick(DEVOTIONALS,0), false);
+
+  // tasks by section
+  const notes = DAY_NOTES[viewDay]||{};
+  ["morning","day","evening"].forEach(sec=>{
+    const secTasks = tasks.filter(t=>t.section===sec);
+    const hasContent = secTasks.length || notes[sec] || sec==="evening";
+    if(!hasContent) return;
+    html += '<div class="section-label">'+SECTION_TITLES[sec]+'</div>';
+    if(notes[sec]) html += '<div class="gentle-note">'+notes[sec]+'</div>';
+    secTasks.forEach(t=>{ html += taskHTML(t, !!c[t.id], !isToday); });
+
+    if(sec==="evening"){
+      // closing shift ritual card
+      const csChecked = !!c["closing-shift"];
+      html += '<div class="card" style="padding:0;overflow:hidden">'
+        + taskHTML({id:"closing-shift", label:CLOSING_SHIFT.label, detail:CLOSING_SHIFT.detail, core:true}, csChecked, !isToday).replace('class="task','style="border:0;border-radius:0;margin:0" class="task')
+        + '<div style="padding:0 16px 14px">'
+        + '<ul class="roles">'+CLOSING_SHIFT.roles.map(r=>'<li>'+r+'</li>').join("")+'</ul>'
+        + '<div class="minline">'+CLOSING_SHIFT.minline+'</div>'
+        + '</div></div>';
+    }
+  });
+
+  // little ones + marriage cards
+  html += '<div class="card"><div class="eyebrow">For the little ones</div>'
+       + '<div class="thought" style="margin-top:6px;color:var(--ink)">'+pick(PARENTING,1)+'</div></div>';
+  html += '<div class="card"><div class="eyebrow">For the two of you</div>'
+       + '<div class="thought" style="margin-top:6px;color:var(--ink)">'+pick(MARRIAGE,2)+'</div></div>';
+
+  // business next-3
+  const biz = store.get("st:bizNext",["","",""]);
+  html += '<div class="card next3"><div class="eyebrow sage">Next three business tasks</div>'
+       + '<div class="sub">So a block never starts with 25 minutes of deciding.</div>'
+       + [0,1,2].map(i=>'<input data-biz="'+i+'" placeholder="'+(i+1)+'." value="'+String(biz[i]||"").replace(/"/g,"&quot;")+'">').join("")
+       + '</div>';
+
+  // reflection
+  const prompt = pick(REFLECT_PROMPTS,4);
+  const past = store.get("st:reflections",[]);
+  html += '<div class="card reflect"><div class="eyebrow">Evening reflection</div>'
+       + '<h3 class="serif">'+prompt+'</h3>'
+       + '<div class="sub">A sentence is plenty. This is a release, not a scorecard.</div>'
+       + '<textarea id="reflect-text" placeholder="Write a little, then let it go\u2026"></textarea>'
+       + '<button class="btn" id="reflect-save">Keep this note</button>'
+       + (past.length? '<details class="past"><summary>Past notes ('+past.length+')</summary>'
+          + past.slice(-7).reverse().map(e=>'<div class="entry"><div class="d">'+e.date+'</div><div class="q">'+e.prompt+'</div><div class="t">'+e.text+'</div></div>').join("")
+          + '</details>' : "")
+       + '</div>';
+
+  app.innerHTML = html;
+  wire(isToday);
+}
+
+function wire(isToday){
+  // tasks
+  document.querySelectorAll("#app .task input").forEach(inp=>{
+    inp.addEventListener("change", e=>{
+      if(!isToday) return;
+      const id = e.target.closest(".task").dataset.task;
+      setCheck(id, e.target.checked);
+      render();
+    });
+  });
+  // day dots
+  document.querySelectorAll(".daydots button").forEach(b=>{
+    b.addEventListener("click", ()=>{ viewDay = +b.dataset.day; render(); });
+  });
+  // modes
+  document.querySelectorAll(".modes button").forEach(b=>{
+    b.addEventListener("click", ()=>{ mode = b.dataset.mode; store.set("st:mode",mode); render(); });
+  });
+  // business inputs
+  document.querySelectorAll("[data-biz]").forEach(inp=>{
+    inp.addEventListener("change", ()=>{
+      const arr = store.get("st:bizNext",["","",""]);
+      arr[+inp.dataset.biz] = inp.value;
+      store.set("st:bizNext",arr);
+    });
+  });
+  // reflection
+  const saveBtn = $("#reflect-save");
+  if(saveBtn){
+    saveBtn.addEventListener("click", ()=>{
+      const txt = $("#reflect-text").value.trim();
+      if(!txt) return;
+      const past = store.get("st:reflections",[]);
+      past.push({date:ISO, prompt:pick(REFLECT_PROMPTS,4), text:txt});
+      store.set("st:reflections", past.slice(-21));
+      saveBtn.textContent = "Kept.";
+      saveBtn.classList.add("saved");
+      $("#reflect-text").value = "";
+      setTimeout(render, 900);
+    });
+  }
+}
+
+/* ------------ morning gate ------------ */
+
+function renderGate(){
+  const seen = store.get("st:gate:"+ISO,false);
+  if(seen) return;
+  const hour = new Date().getHours();
+  const greeting = hour<12 ? "Good morning, Sunshine" : (hour<17 ? "Good afternoon, Mama" : "Good evening, Mama");
+  const dev = pick(DEVOTIONALS,0);
+  const c = checks();
+  const dateStr = new Date().toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"});
+
+  const root = $("#gate-root");
+  root.innerHTML = '<div class="gate"><div class="gate-inner">'
+    + '<div class="greet serif">'+greeting+'.</div>'
+    + '<div class="gdate">'+dateStr+' \u00B7 begin before the busy begins</div>'
+    + '<div class="gverse"><div class="verse serif" style="margin-top:0">\u201C'+dev.text+'\u201D</div>'
+    + '<div class="verse-ref">'+dev.ref+'</div></div>'
+    + '<div class="steps">'
+    + MORNING_TASKS.map(t=>taskHTML(t, !!c[t.id], false)).join("")
+    + '</div>'
+    + '<div class="intent"><label for="gate-intent">Today, I want to be\u2026</label>'
+    + '<input id="gate-intent" placeholder="present \u00B7 patient \u00B7 unhurried\u2026" autocomplete="off"></div>'
+    + '<button class="begin" id="gate-begin">Begin the day</button>'
+    + '<button class="skip" id="gate-skip">skip for now</button>'
+    + '</div></div>';
+
+  root.querySelectorAll(".task input").forEach(inp=>{
+    inp.addEventListener("change", e=>{
+      const lbl = e.target.closest(".task");
+      setCheck(lbl.dataset.task, e.target.checked);
+      lbl.classList.toggle("checked", e.target.checked);
+    });
+  });
+  const close = (saveIntent)=>{
+    if(saveIntent){
+      const v = $("#gate-intent").value.trim();
+      if(v) store.set("st:intention:"+ISO, v);
+    }
+    store.set("st:gate:"+ISO, true);
+    root.innerHTML = "";
+    render();
+  };
+  $("#gate-begin").addEventListener("click", ()=>close(true));
+  $("#gate-skip").addEventListener("click", ()=>close(false));
+}
+
+/* ------------ midnight rollover while open ------------ */
+setInterval(()=>{ if(todayISO() !== ISO) location.reload(); }, 60000);
+
+render();
+renderGate();
+</script>
+</body>
+</html>
