@@ -71,21 +71,20 @@ body{
   color:var(--rose-deep);margin:10px 0 4px;
 }
 
-/* progress ring + encouragement */
+/* progress: growing flower + encouragement */
 .pulse{
-  display:flex;align-items:center;gap:14px;margin:14px 0 18px;
+  display:flex;align-items:center;gap:14px;margin:14px 0 14px;
   background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-  padding:14px 16px;box-shadow:var(--shadow);
+  padding:12px 16px;box-shadow:var(--shadow);
 }
-.ring{flex:0 0 auto;width:58px;height:58px;position:relative}
-.ring svg{transform:rotate(-90deg)}
-.ring .track{stroke:var(--mist)}
-.ring .arc{stroke:var(--sage);transition:stroke-dashoffset .6s cubic-bezier(.4,0,.2,1)}
-.ring .leaf{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.pulse .plant{flex:0 0 auto}
 .pulse .msg{font-size:14px;color:var(--soft)}
 .pulse .msg strong{color:var(--ink);font-weight:600}
 .pulse.done{background:var(--sage-wash);border-color:#DCE3D2}
 .pulse.done .msg{color:var(--sage-deep)}
+.plant svg .bloomgroup{animation:bloomin .8s cubic-bezier(.34,1.4,.5,1) both;transform-origin:center}
+@keyframes bloomin{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.plant svg .bloomgroup{animation:none}}
 
 /* ---------- Controls ---------- */
 .daydots{display:flex;gap:6px;justify-content:space-between;margin:16px 0 10px}
@@ -104,12 +103,26 @@ body{
   font-size:12.5px;font-weight:600;padding:8px 0;border-radius:11px;cursor:pointer;transition:all .18s;
 }
 .modes button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(69,58,64,.12)}
-.modenote{font-size:12.5px;color:var(--soft);font-style:italic;margin:4px 4px 14px;min-height:1em}
+.modenote{font-size:12.5px;color:var(--soft);font-style:italic;margin:4px 4px 10px;min-height:1em}
 
 .preview-banner{
   background:var(--rose-wash);border:1px solid #EBD6D6;color:var(--rose-deep);
   font-size:13px;border-radius:14px;padding:10px 14px;margin-bottom:14px;
 }
+
+/* ---------- Tab bar ---------- */
+.tabbar{
+  position:sticky;top:0;z-index:5;background:var(--paper);
+  display:flex;gap:8px;padding:10px 0 12px;margin-bottom:10px;
+}
+.tabbar button{
+  flex:1;display:flex;align-items:center;justify-content:center;gap:7px;
+  border:1px solid var(--line);background:var(--card);color:var(--soft);
+  font-family:'Mulish',sans-serif;font-size:13px;font-weight:700;letter-spacing:.02em;
+  padding:11px 0;border-radius:14px;cursor:pointer;transition:all .18s;
+}
+.tabbar button svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tabbar button.on{background:var(--sage-wash);border-color:var(--sage);color:var(--sage-deep)}
 
 /* ---------- Cards ---------- */
 .card{
@@ -120,7 +133,6 @@ body{
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){
   .card{animation:none}
-  .ring .arc{transition:none}
 }
 .card h3{
   font-family:'Cormorant Garamond',serif;font-weight:600;font-size:21px;margin:4px 0 2px;
@@ -150,7 +162,7 @@ details.deeper .prayer{
   font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
   color:var(--faint);margin:18px 4px 8px;
 }
-.section-label:first-of-type{margin-top:4px}
+.tabpane .section-label:first-child{margin-top:4px}
 .gentle-note{
   font-size:13px;color:var(--soft);font-style:italic;padding:2px 4px 8px;
 }
@@ -194,15 +206,6 @@ details.deeper .prayer{
 .roles li::before{content:"\00B7";color:var(--rose);font-weight:700}
 .minline{font-size:12.5px;color:var(--rose-deep);font-style:italic;margin-top:8px}
 
-/* business next-3 */
-.next3 input{
-  width:100%;border:1px solid var(--line);border-radius:12px;padding:10px 12px;
-  font-family:'Mulish',sans-serif;font-size:14px;color:var(--ink);background:var(--paper);
-  margin-bottom:8px;
-}
-.next3 input:focus{outline:2px solid var(--sage);outline-offset:1px;border-color:var(--sage)}
-.next3 input::placeholder{color:var(--faint)}
-
 /* reflection */
 .reflect textarea{
   width:100%;min-height:84px;border:1px solid var(--line);border-radius:12px;padding:11px 12px;
@@ -223,6 +226,17 @@ details.past .entry{border-left:2px solid var(--mist);padding:6px 0 6px 12px;mar
 details.past .entry .d{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--rose-deep);text-transform:uppercase}
 details.past .entry .q{font-size:12px;color:var(--faint);font-style:italic}
 details.past .entry .t{font-size:13.5px;color:var(--soft);margin-top:2px;white-space:pre-wrap}
+
+/* garden card (evening) */
+.garden{
+  text-align:center;padding:26px 18px 20px;
+}
+.garden .plant{display:flex;justify-content:center;margin-bottom:6px}
+.garden .caption{
+  font-family:'Cormorant Garamond',serif;font-style:italic;font-size:20px;color:var(--sage-deep);
+}
+.garden .subcap{font-size:13px;color:var(--soft);margin-top:4px}
+.garden.bloomed{background:var(--sage-wash);border-color:#DCE3D2}
 
 /* ---------- Morning gate ---------- */
 .gate{
@@ -265,7 +279,7 @@ details.past .entry .t{font-size:13.5px;color:var(--soft);margin-top:2px;white-s
 .footer{
   text-align:center;font-size:11.5px;color:var(--faint);margin-top:34px;letter-spacing:.04em;
 }
-.footer .serif{font-size:14px;font-style:italic;color:var(--soft)}
+.footer .serif{font-size:16px;font-style:italic;color:var(--soft)}
 </style>
 </head>
 <body>
@@ -278,7 +292,7 @@ details.past .entry .t{font-size:13.5px;color:var(--soft);margin-top:2px;white-s
   </header>
   <main id="app"></main>
   <div class="footer">
-    <div class="serif">safe, sanitary, functional, recoverable — and loved.</div>
+    <div class="serif">She tended.</div>
   </div>
 </div>
 
@@ -455,7 +469,7 @@ const SAT_ZONES = [
 /* ---------------------------------------------------------------------
    TASKS
    modes: n = normal, b = busy, s = survival
-   core: counts toward the "done enough" ring
+   core: counts toward the growing flower
    section: morning | day | evening
    ------------------------------------------------------------------- */
 
@@ -537,7 +551,6 @@ const MODE_NOTES = {
 
 const DAY_NAMES = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
 const DAY_LETTERS = ["S","M","T","W","T","F","S"];
-const SECTION_TITLES = {morning:"Morning", day:"Through the day", evening:"Evening"};
 const $ = (sel,root=document)=>root.querySelector(sel);
 
 function todayISO(){
@@ -559,6 +572,7 @@ const store = {
 // state
 let viewDay = new Date().getDay();
 let mode = store.get("st:mode","n");
+let tab = (function(){ const h = new Date().getHours(); return h<12 ? "morning" : (h<18 ? "day" : "evening"); })();
 const ISO = todayISO();
 
 function checks(){ return store.get("st:checks:"+ISO, {}); }
@@ -594,6 +608,60 @@ function coreIds(dayIdx){
   return ids;
 }
 
+/* ------------ line-art plant ------------ */
+
+function plantSVG(frac, size, accent){
+  const W=120, H=140, gY=118;
+  const h = frac<=0 ? 0 : 16 + frac*62;
+  const topY = gY - h;
+  let p = "";
+  // ground
+  p += '<path d="M22 '+gY+' Q60 '+(gY-6)+' 98 '+gY+'" stroke="var(--line)" stroke-width="2" fill="none" stroke-linecap="round"/>';
+  // accent: sun / droplet / moon
+  if(accent==="sun"){
+    p += '<g stroke="var(--rose)" stroke-width="1.6" stroke-linecap="round" fill="none">'
+      + '<circle cx="94" cy="30" r="9"/>'
+      + [0,60,120,180,240,300].map(a=>{
+          const r1=13,r2=17, rad=a*Math.PI/180;
+          return '<line x1="'+(94+r1*Math.cos(rad)).toFixed(1)+'" y1="'+(30+r1*Math.sin(rad)).toFixed(1)+'" x2="'+(94+r2*Math.cos(rad)).toFixed(1)+'" y2="'+(30+r2*Math.sin(rad)).toFixed(1)+'"/>';
+        }).join("")
+      + '</g>';
+  } else if(accent==="drop"){
+    p += '<path d="M92 26 C92 26 84 37 84 43 A8 8 0 0 0 100 43 C100 37 92 26 92 26 Z" stroke="var(--rose)" stroke-width="1.6" fill="var(--rose-wash)" stroke-linejoin="round"/>';
+  } else if(accent==="moon"){
+    p += '<path d="M97 20 A11 11 0 1 0 106 38 A9 9 0 0 1 97 20 Z" stroke="var(--rose)" stroke-width="1.6" fill="var(--rose-wash)" stroke-linejoin="round"/>';
+  }
+  if(frac<=0){
+    // seed resting on the soil
+    p += '<ellipse cx="60" cy="'+(gY-4)+'" rx="6" ry="4.5" stroke="var(--sage)" stroke-width="2" fill="var(--sage-wash)"/>';
+  } else {
+    // stem
+    p += '<path d="M60 '+gY+' Q56 '+(gY-h/2)+' 60 '+topY+'" stroke="var(--sage)" stroke-width="2.2" fill="none" stroke-linecap="round"/>';
+    // leaves
+    if(frac>=0.3){
+      const ly = gY - h*0.42;
+      p += '<path d="M59 '+ly+' Q44 '+(ly-9)+' 40 '+(ly-1)+' Q49 '+(ly+5)+' 59 '+ly+' Z" stroke="var(--sage)" stroke-width="1.8" fill="var(--sage-wash)" stroke-linejoin="round"/>';
+    }
+    if(frac>=0.55){
+      const ry = gY - h*0.62;
+      p += '<path d="M61 '+ry+' Q76 '+(ry-9)+' 80 '+(ry-1)+' Q71 '+(ry+5)+' 61 '+ry+' Z" stroke="var(--sage)" stroke-width="1.8" fill="var(--sage-wash)" stroke-linejoin="round"/>';
+    }
+    if(frac>=1){
+      // bloom: five petals + center
+      let petals = "";
+      for(let i=0;i<5;i++){
+        petals += '<ellipse cx="60" cy="'+(topY-9)+'" rx="4.6" ry="9.5" stroke="var(--rose)" stroke-width="1.7" fill="var(--rose-wash)" transform="rotate('+(i*72)+' 60 '+topY+')"/>';
+      }
+      p += '<g class="bloomgroup" style="transform-origin:60px '+topY+'px">'+petals
+        + '<circle cx="60" cy="'+topY+'" r="4.6" fill="var(--rose)"/></g>';
+    } else if(frac>=0.78){
+      // bud
+      p += '<ellipse cx="60" cy="'+(topY-2)+'" rx="4.5" ry="6" stroke="var(--rose)" stroke-width="1.8" fill="var(--rose-wash)"/>';
+    }
+  }
+  return '<div class="plant"><svg width="'+size+'" height="'+Math.round(size*H/W)+'" viewBox="0 0 '+W+' '+H+'" aria-hidden="true">'+p+'</svg></div>';
+}
+
 /* ------------ rendering ------------ */
 
 function checkSVG(){
@@ -611,37 +679,39 @@ function taskHTML(t, checked, disabled){
     +'</span></label>';
 }
 
-function ringHTML(done,total){
-  const C = 2*Math.PI*25;
-  const frac = total? done/total : 0;
-  const off = C*(1-frac);
-  return '<div class="ring"><svg width="58" height="58" viewBox="0 0 58 58">'
-    +'<circle class="track" cx="29" cy="29" r="25" fill="none" stroke-width="4"/>'
-    +'<circle class="arc" cx="29" cy="29" r="25" fill="none" stroke-width="4" stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="'+off+'"/>'
-    +'</svg><span class="leaf"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 4 C17 8 17 16 12 20 C7 16 7 12 12 4 Z" fill="'+(frac>=1?"#6E7F5F":"#C99FA4")+'"/></svg></span></div>';
-}
-
-function devotionalHTML(dev, open){
+function devotionalHTML(dev){
   return '<div class="card"><div class="eyebrow sage">Today\u2019s devotional \u00B7 stewardship</div>'
     + '<div class="verse serif">\u201C'+dev.text+'\u201D</div>'
     + '<div class="verse-ref">'+dev.ref+'</div>'
     + '<div class="thought">'+dev.thought+'</div>'
-    + '<details class="deeper"'+(open?' open':'')+'><summary>Go deeper</summary>'
+    + '<details class="deeper"><summary>Go deeper</summary>'
     + '<div class="deeptext">'+dev.deeper+'</div>'
     + '<div class="prayer">'+dev.prayer+'</div>'
     + '</details></div>';
 }
 
-function render(){
+const TAB_ICONS = {
+  morning:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><line x1="12" y1="2.5" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="21.5"/><line x1="2.5" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="21.5" y2="12"/><line x1="5.3" y1="5.3" x2="7" y2="7"/><line x1="17" y1="17" x2="18.7" y2="18.7"/><line x1="5.3" y1="18.7" x2="7" y2="17"/><line x1="17" y1="7" x2="18.7" y2="5.3"/></svg>',
+  day:'<svg viewBox="0 0 24 24"><path d="M12 3 C12 3 6 11 6 15 A6 6 0 0 0 18 15 C18 11 12 3 12 3 Z"/></svg>',
+  evening:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3"/><ellipse cx="12" cy="8.5" rx="2.6" ry="5.2" transform="rotate(60 12 8.5)"/><ellipse cx="12" cy="8.5" rx="2.6" ry="5.2" transform="rotate(-60 12 8.5)"/><path d="M12 12 L12 21"/><path d="M12 17 Q8 16 7 13.5"/></svg>'
+};
+
+function render(opts){
+  opts = opts || {};
+  const keepScroll = !!opts.keepScroll;
+  const y = window.scrollY;
+
   const app = $("#app");
   const isToday = viewDay === new Date().getDay();
   const c = checks();
   const tasks = visibleTasks(viewDay);
   const cores = coreIds(viewDay);
   const doneCores = cores.filter(id=>c[id]).length;
+  const frac = cores.length ? doneCores/cores.length : 0;
   const allDone = isToday && doneCores === cores.length && cores.length>0;
   const dateStr = new Date().toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"});
   const intention = store.get("st:intention:"+ISO,"");
+  const accent = tab==="morning" ? "sun" : (tab==="day" ? "drop" : "moon");
 
   let html = "";
 
@@ -666,99 +736,114 @@ function render(){
     html += '<div class="preview-banner">You\u2019re previewing '+DAY_NAMES[viewDay]+'. Checks live only on today.</div>';
   }
 
-  // pulse: ring + encouragement / blessing
+  // pulse: growing plant + encouragement
   if(isToday){
     const msg = allDone
-      ? '<strong>The ring is closed. Today was tended.</strong> Everything else is bonus, not debt — you\u2019re free to stop.'
+      ? '<strong>In full bloom. Today was tended.</strong> Everything else is bonus, not debt — you\u2019re free to stop.'
       : '<strong>'+doneCores+' of '+cores.length+' core</strong> \u00B7 '+pick(ENCOURAGEMENTS,3);
-    html += '<div class="pulse'+(allDone?" done":"")+'">'+ringHTML(doneCores,cores.length)+'<div class="msg">'+msg+'</div></div>';
+    html += '<div class="pulse'+(allDone?" done":"")+'">'+plantSVG(frac,54,accent)+'<div class="msg">'+msg+'</div></div>';
   }
 
-  // intention echo
-  if(isToday && intention){
-    html += '<div class="intent-echo">\u201C'+intention+'\u201D</div>';
-  }
+  // tab bar
+  html += '<div class="tabbar">'
+    + '<button data-tab="morning" class="'+(tab==="morning"?"on":"")+'">'+TAB_ICONS.morning+'Morning</button>'
+    + '<button data-tab="day" class="'+(tab==="day"?"on":"")+'">'+TAB_ICONS.day+'The Day</button>'
+    + '<button data-tab="evening" class="'+(tab==="evening"?"on":"")+'">'+TAB_ICONS.evening+'Evening</button>'
+    + '</div>';
 
-  // devotional card
-  html += devotionalHTML(pick(DEVOTIONALS,0), false);
-
-  // tasks by section
+  html += '<div class="tabpane">';
   const notes = DAY_NOTES[viewDay]||{};
-  ["morning","day","evening"].forEach(sec=>{
-    const secTasks = tasks.filter(t=>t.section===sec);
-    const hasContent = secTasks.length || notes[sec] || sec==="evening";
-    if(!hasContent) return;
-    html += '<div class="section-label">'+SECTION_TITLES[sec]+'</div>';
-    if(notes[sec]) html += '<div class="gentle-note">'+notes[sec]+'</div>';
-    secTasks.forEach(t=>{ html += taskHTML(t, !!c[t.id], !isToday); });
 
-    if(sec==="evening"){
-      // closing shift ritual card
-      const csChecked = !!c["closing-shift"];
-      html += '<div class="card" style="padding:0;overflow:hidden">'
-        + taskHTML({id:"closing-shift", label:CLOSING_SHIFT.label, detail:CLOSING_SHIFT.detail, core:true}, csChecked, !isToday).replace('class="task','style="border:0;border-radius:0;margin:0" class="task')
-        + '<div style="padding:0 16px 14px">'
-        + '<ul class="roles">'+CLOSING_SHIFT.roles.map(r=>'<li>'+r+'</li>').join("")+'</ul>'
-        + '<div class="minline">'+CLOSING_SHIFT.minline+'</div>'
-        + '</div></div>';
+  if(tab==="morning"){
+    if(isToday && intention) html += '<div class="intent-echo">\u201C'+intention+'\u201D</div>';
+    html += devotionalHTML(pick(DEVOTIONALS,0));
+    html += '<div class="section-label">Begin the day</div>';
+    tasks.filter(t=>t.section==="morning").forEach(t=>{ html += taskHTML(t, !!c[t.id], !isToday); });
+  }
+
+  if(tab==="day"){
+    const dayTasks = tasks.filter(t=>t.section==="day");
+    html += '<div class="section-label">Through the day</div>';
+    if(notes.day) html += '<div class="gentle-note">'+notes.day+'</div>';
+    if(dayTasks.length){
+      dayTasks.forEach(t=>{ html += taskHTML(t, !!c[t.id], !isToday); });
+    } else {
+      html += '<div class="gentle-note">Nothing scheduled — the lightness is on purpose.</div>';
     }
-  });
+    html += '<div class="card"><div class="eyebrow">For the little ones</div>'
+         + '<div class="thought" style="margin-top:6px;color:var(--ink)">'+pick(PARENTING,1)+'</div></div>';
 
-  // little ones + marriage cards
-  html += '<div class="card"><div class="eyebrow">For the little ones</div>'
-       + '<div class="thought" style="margin-top:6px;color:var(--ink)">'+pick(PARENTING,1)+'</div></div>';
-  html += '<div class="card"><div class="eyebrow">For the two of you</div>'
-       + '<div class="thought" style="margin-top:6px;color:var(--ink)">'+pick(MARRIAGE,2)+'</div></div>';
+    html += '<div class="section-label">Evening</div>';
+    if(notes.evening) html += '<div class="gentle-note">'+notes.evening+'</div>';
+    tasks.filter(t=>t.section==="evening").forEach(t=>{ html += taskHTML(t, !!c[t.id], !isToday); });
 
-  // business next-3
-  const biz = store.get("st:bizNext",["","",""]);
-  html += '<div class="card next3"><div class="eyebrow sage">Next three business tasks</div>'
-       + '<div class="sub">So a block never starts with 25 minutes of deciding.</div>'
-       + [0,1,2].map(i=>'<input data-biz="'+i+'" placeholder="'+(i+1)+'." value="'+String(biz[i]||"").replace(/"/g,"&quot;")+'">').join("")
-       + '</div>';
+    const csChecked = !!c["closing-shift"];
+    html += '<div class="card" style="padding:0;overflow:hidden">'
+      + taskHTML({id:"closing-shift", label:CLOSING_SHIFT.label, detail:CLOSING_SHIFT.detail, core:true}, csChecked, !isToday).replace('class="task','style="border:0;border-radius:0;margin:0" class="task')
+      + '<div style="padding:0 16px 14px">'
+      + '<ul class="roles">'+CLOSING_SHIFT.roles.map(r=>'<li>'+r+'</li>').join("")+'</ul>'
+      + '<div class="minline">'+CLOSING_SHIFT.minline+'</div>'
+      + '</div></div>';
 
-  // reflection
-  const prompt = pick(REFLECT_PROMPTS,4);
-  const past = store.get("st:reflections",[]);
-  html += '<div class="card reflect"><div class="eyebrow">Evening reflection</div>'
-       + '<h3 class="serif">'+prompt+'</h3>'
-       + '<div class="sub">A sentence is plenty. This is a release, not a scorecard.</div>'
-       + '<textarea id="reflect-text" placeholder="Write a little, then let it go\u2026"></textarea>'
-       + '<button class="btn" id="reflect-save">Keep this note</button>'
-       + (past.length? '<details class="past"><summary>Past notes ('+past.length+')</summary>'
-          + past.slice(-7).reverse().map(e=>'<div class="entry"><div class="d">'+e.date+'</div><div class="q">'+e.prompt+'</div><div class="t">'+e.text+'</div></div>').join("")
-          + '</details>' : "")
-       + '</div>';
+    html += '<div class="card"><div class="eyebrow">For the two of you</div>'
+         + '<div class="thought" style="margin-top:6px;color:var(--ink)">'+pick(MARRIAGE,2)+'</div></div>';
+  }
+
+  if(tab==="evening"){
+    // the garden: today's growth, closing with intention
+    const caption = frac>=1 ? "She tended."
+      : (frac<=0 ? "The seed is planted." : "Still growing — and growing counts.");
+    const subcap = frac>=1 ? "The bloom is open. You\u2019re free to close the day."
+      : (frac<=0 ? "Small beginnings are still beginnings."
+      : doneCores+" of "+cores.length+" core tended so far. Tending counts even before the bloom.");
+    html += '<div class="card garden'+(frac>=1?" bloomed":"")+'">'
+      + plantSVG(frac,120,"moon")
+      + '<div class="caption">'+caption+'</div>'
+      + '<div class="subcap">'+subcap+'</div>'
+      + '</div>';
+
+    const prompt = pick(REFLECT_PROMPTS,4);
+    const past = store.get("st:reflections",[]);
+    html += '<div class="card reflect"><div class="eyebrow">Evening reflection</div>'
+      + '<h3 class="serif">'+prompt+'</h3>'
+      + '<div class="sub">A sentence is plenty. This is a release, not a scorecard.</div>'
+      + '<textarea id="reflect-text" placeholder="Write a little, then let it go\u2026"></textarea>'
+      + '<button class="btn" id="reflect-save">Keep this note</button>'
+      + (past.length? '<details class="past"><summary>Past notes ('+past.length+')</summary>'
+         + past.slice(-7).reverse().map(e=>'<div class="entry"><div class="d">'+e.date+'</div><div class="q">'+e.prompt+'</div><div class="t">'+e.text+'</div></div>').join("")
+         + '</details>' : "")
+      + '</div>';
+  }
+
+  html += '</div>';
 
   app.innerHTML = html;
   wire(isToday);
+
+  if(keepScroll){ window.scrollTo(0, y); } else { window.scrollTo(0, 0); }
 }
 
 function wire(isToday){
-  // tasks
+  // tasks — keepScroll so a mid-page check doesn't jump the view
   document.querySelectorAll("#app .task input").forEach(inp=>{
     inp.addEventListener("change", e=>{
       if(!isToday) return;
       const id = e.target.closest(".task").dataset.task;
       setCheck(id, e.target.checked);
-      render();
+      render({keepScroll:true});
     });
   });
   // day dots
   document.querySelectorAll(".daydots button").forEach(b=>{
-    b.addEventListener("click", ()=>{ viewDay = +b.dataset.day; render(); });
+    b.addEventListener("click", ()=>{ viewDay = +b.dataset.day; render({keepScroll:true}); });
   });
   // modes
   document.querySelectorAll(".modes button").forEach(b=>{
-    b.addEventListener("click", ()=>{ mode = b.dataset.mode; store.set("st:mode",mode); render(); });
+    b.addEventListener("click", ()=>{ mode = b.dataset.mode; store.set("st:mode",mode); render({keepScroll:true}); });
   });
-  // business inputs
-  document.querySelectorAll("[data-biz]").forEach(inp=>{
-    inp.addEventListener("change", ()=>{
-      const arr = store.get("st:bizNext",["","",""]);
-      arr[+inp.dataset.biz] = inp.value;
-      store.set("st:bizNext",arr);
-    });
+  // tabs
+  document.querySelectorAll(".tabbar button").forEach(b=>{
+    b.addEventListener("click", ()=>{ tab = b.dataset.tab; render(); });
   });
   // reflection
   const saveBtn = $("#reflect-save");
@@ -772,7 +857,7 @@ function wire(isToday){
       saveBtn.textContent = "Kept.";
       saveBtn.classList.add("saved");
       $("#reflect-text").value = "";
-      setTimeout(render, 900);
+      setTimeout(()=>render({keepScroll:true}), 900);
     });
   }
 }
@@ -817,6 +902,7 @@ function renderGate(){
     }
     store.set("st:gate:"+ISO, true);
     root.innerHTML = "";
+    tab = "morning";
     render();
   };
   $("#gate-begin").addEventListener("click", ()=>close(true));
