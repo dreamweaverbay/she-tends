@@ -105,6 +105,46 @@ body{
 .modes button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(69,58,64,.12)}
 .modenote{font-size:12.5px;color:var(--soft);font-style:italic;margin:4px 4px 10px;min-height:1em}
 
+/* lighten today */
+.lighten{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:2px 0 14px}
+.lighten button{
+  border:1px solid var(--line);background:var(--card);color:var(--soft);
+  font-family:'Mulish',sans-serif;font-size:12.5px;font-weight:700;letter-spacing:.03em;
+  padding:9px 16px;border-radius:999px;cursor:pointer;transition:all .18s;flex:0 0 auto;
+}
+.lighten button:hover{border-color:var(--sage);color:var(--sage-deep)}
+.lighten.on button{background:var(--sage-wash);border-color:var(--sage);color:var(--sage-deep)}
+.lightnote{font-size:12px;color:var(--faint);font-style:italic;flex:1;min-width:150px}
+
+/* defer */
+.task{position:relative}
+.deferbtn{
+  flex:0 0 auto;align-self:center;border:1px solid var(--line);background:var(--paper);
+  color:var(--faint);font-family:'Mulish',sans-serif;font-size:13px;font-weight:700;
+  width:30px;height:30px;border-radius:50%;cursor:pointer;transition:all .18s;line-height:1;
+}
+.deferbtn:hover{border-color:var(--rose);color:var(--rose-deep);background:var(--rose-wash)}
+.task.moved{background:var(--mist);border-color:var(--line)}
+.task.moved .label{color:var(--soft)}
+.task.moved .box{border-style:dashed;opacity:.5}
+.movednote{color:var(--rose-deep) !important;font-style:italic}
+.chip.moved{background:var(--rose-wash);color:var(--rose-deep)}
+
+/* movement quota */
+.pips{display:flex;align-items:center;gap:7px;margin-top:8px}
+.pips .pip{
+  width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);background:var(--paper);
+  transition:all .25s;
+}
+.pips .pip.filled{background:var(--sage);border-color:var(--sage)}
+.pipcount{font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--soft);margin-left:4px}
+
+/* late-start gate */
+.latenote{
+  font-family:'Cormorant Garamond',serif;font-style:italic;font-size:18px;color:var(--sage-deep);
+  background:var(--sage-wash);border-radius:14px;padding:14px 18px;margin-bottom:22px;text-align:left;
+}
+
 .preview-banner{
   background:var(--rose-wash);border:1px solid #EBD6D6;color:var(--rose-deep);
   font-size:13px;border-radius:14px;padding:10px 14px;margin-bottom:14px;
@@ -381,7 +421,7 @@ const DEVOTIONALS = [
    prayer:"Father, help me tend my portion and stop auditioning for someone else\u2019s."},
   {ref:"Luke 16:10", text:"He who is faithful in a very little is faithful also in much.",
    thought:"A wiped counter, a kept bedtime, one finished task — little things are the training ground of a trustworthy heart.",
-   deeper:"We tend to sort our days into things that matter and things that merely have to get done. Jesus refuses the sorting. In His economy, the very little and the very much are made of the same material: trust. Every small kept promise — the load of laundry actually put away, the ten-minute walk actually taken, the bedtime story actually read — is quietly forming you into a person who can be trusted with more. This reframes the ordinary Tuesday. It isn\u2019t filler between the important parts of your life. It is the curriculum. And on the days when \u201Cvery little\u201D is all you have to give, take heart: very little is precisely where faithfulness lives.",
+   deeper:"We tend to sort our days into things that matter and things that merely have to get done. Jesus refuses the sorting. In His economy, the very little and the very much are made of the same material: trust. Every small kept promise — the load of laundry actually put away, the ten-minute walk actually taken, the bedtime story actually read — is quietly forming you into a person who can be trusted with more. This reframes the ordinary weekday. It isn\u2019t filler between the important parts of your life. It is the curriculum. And on the days when \u201Cvery little\u201D is all you have to give, take heart: very little is precisely where faithfulness lives.",
    prayer:"Jesus, teach me to honor the small things instead of resenting them."},
   {ref:"Psalm 127:1\u20132", text:"Unless the LORD builds the house, they who build it labor in vain\u2026 for so he gives sleep to his loved ones.",
    thought:"You are not the load-bearing wall of your home; God is. Rest is not falling behind — it is a gift He gives on purpose.",
@@ -527,13 +567,14 @@ const SAT_ZONES = [
    ------------------------------------------------------------------- */
 
 const MORNING_TASKS = [
-  {id:"m-water", label:"Full glass of water with your morning meds", detail:"Thyroid meds absorb best with real water and a 30\u201360 minute buffer before coffee or breakfast — let the deck time be the buffer.", modes:"nbs", core:false, when:"morning", optional:false},
-  {id:"m-deck", label:"Step outside — five slow breaths", detail:"Deck air counts. A stashed yoga mat in a small deck box beats dew-wet everything.", modes:"nbs", core:false, when:"morning", optional:false},
-  {id:"m-move", label:"Quiet wake-up flow \u00B7 3 minutes", detail:"Neck & shoulder rolls \u00B7 cat-cow \u00D75 \u00B7 10 slow squats \u00B7 10 counter push-ups \u00B7 big reach & hold. Silent, no jumping — sleeping kids safe.", modes:"nbs", core:false, when:"morning", optional:false}
+  {id:"m-med", label:"Morning medication", detail:"Same time, every day, before anything else. A weekly pill organizer does this better than memory ever will.", modes:"nbs", core:true, when:"morning", optional:false},
+  {id:"m-water", label:"Full glass of water", detail:"A real glass, not a sip. Give it a little buffer before coffee or breakfast — the quiet minutes outside are that buffer.", modes:"nbs", core:false, when:"morning", optional:false},
+  {id:"m-deck", label:"Step outside — five slow breaths", detail:"Fresh air counts, even for a minute. Somewhere you can stand and look at the sky.", modes:"nbs", core:false, when:"morning", optional:false},
+  {id:"m-move", label:"Quiet wake-up flow \u00B7 3 minutes", detail:"Neck & shoulder rolls \u00B7 cat-cow \u00D75 \u00B7 10 slow squats \u00B7 10 counter push-ups \u00B7 big reach & hold. Quiet enough not to wake anyone.", modes:"nbs", core:false, when:"morning", optional:false}
 ];
 
 const DAILY_TASKS = [
-  {id:"supp", label:"Supplements with supper", detail:"Evening keeps calcium, iron & magnesium well away from morning thyroid meds. Confirm your specific ones with your pharmacist.", modes:"nbs", core:false, when:"w3", optional:false}
+  {id:"supp", label:"Supplements with supper", detail:"Evening keeps them well clear of anything taken first thing. Worth a quick check with your pharmacist.", modes:"nbs", core:false, when:"w3", optional:false}
 ];
 
 /* ---------------------------------------------------------------------
@@ -590,17 +631,14 @@ const TASKS = {
     {id:"mon-vac", label:"Vacuum high-traffic floors", modes:"nb", core:true, when:"w2"},
     {id:"mon-drop", label:"Clear the island & drop zones", detail:"Short work breaks, not a four-hour session.", modes:"n", core:false, when:"w2", optional:true},
     {id:"mon-prep", label:"15-minute food prep", detail:"Wash fruit, portion snacks, thaw the next meat, confirm tomorrow\u2019s meal.", modes:"nb", core:false, when:"w3"},
-    {id:"mon-fit", label:"Couples workout \u00B7 8:30\u20139:00", detail:"BODi session of your choice, or Circuit A: goblet squats \u00D710 \u00B7 dumbbell floor press \u00D710 \u00B7 RDLs \u00D710 \u00B7 plank 30s — 3\u20134 rounds.", modes:"nb", core:true, when:"w4"},
     {id:"mon-biz", label:"Business block \u00B7 9:00\u201310:00", detail:"Creation & deeper project work. Shortened on workout nights — protect the stop time.", modes:"nb", core:true, when:"w4"}
   ],
   2:[ // Tuesday (office)
-    {id:"tue-laundry", label:"Urgent laundry only, if truly needed", modes:"nbs", core:false, when:"w3", optional:true},
-    {id:"tue-walk", label:"Bonus: 10\u201320 minute lunch walk", detail:"A bonus, not a requirement.", modes:"n", core:false, when:"w2", optional:true}
+    {id:"tue-laundry", label:"Urgent laundry only, if truly needed", modes:"nbs", core:false, when:"w3", optional:true}
   ],
   3:[ // Wednesday (office)
     {id:"wed-laundry", label:"Wash & put away adult clothes", detail:"Start a load when you get home; put away after supper.", modes:"nbs", core:true, when:"w3"},
     {id:"wed-bedroom", label:"10-minute bedroom reset while putting clothes away", modes:"n", core:false, when:"w3", optional:true},
-    {id:"wed-walk", label:"20\u201330 minute brisk walk", detail:"Lunch walk at the office, or right after work. Ten minutes counts on a hard day.", modes:"nb", core:true, when:"w2"},
     {id:"wed-biz", label:"Business block \u00B7 8:30\u20139:45", detail:"Finishing, listing, admin. Stop at the set time — even mid-project.", modes:"n", core:true, when:"w4"}
   ],
   4:[ // Thursday (office)
@@ -608,20 +646,18 @@ const TASKS = {
   5:[ // Friday (work from home)
     {id:"fri-towels", label:"Wash towels (and bedding when needed)", modes:"nbs", core:true, when:"w2"},
     {id:"fri-mop", label:"Spray-mop kitchen & main living areas", detail:"Keep the whole house block to 30\u201345 minutes.", modes:"nb", core:true, when:"w2"},
-    {id:"fri-fit", label:"Couples workout \u00B7 after bedtime", detail:"BODi session of your choice, or Circuit B: dumbbell rows \u00D710/side \u00B7 shoulder press \u00D710 \u00B7 glute bridges \u00D715 \u00B7 farmer carry 30s — 3\u20134 rounds.", modes:"nb", core:true, when:"w4"},
-    {id:"fri-couple", label:"Couple night — Friday or Saturday, pick one", detail:"The workout can be the date — or save it for Saturday.", modes:"nb", core:false, when:"w4", optional:true}
+    {id:"fri-couple", label:"Couple night — Friday or Saturday, pick one", detail:"A shared workout counts as the date.", modes:"nb", core:false, when:"w4", optional:true}
   ],
   6:[ // Saturday
     {id:"sat-project", label:"One 45-minute home project", detail:"", modes:"n", core:false, when:"w2", optional:true},
-    {id:"sat-biz", label:"Optional 90-minute business block", detail:"Week A only, with uninterrupted childcare. A bonus, never a requirement.", modes:"n", core:false, when:"w2", optional:true},
-    {id:"sat-backup", label:"Missed-workout backup, if the week needs it", modes:"nb", core:false, when:"w2", optional:true}
+    {id:"sat-biz", label:"Optional 90-minute business block", detail:"Week A only, with uninterrupted childcare. A bonus, never a requirement.", modes:"n", core:false, when:"w2", optional:true}
   ]
 };
 
 const DAY_NOTES = {
   0:{day:"Church, family lunch, and recovery come first.", evening:"Protect the end of the evening for your husband."},
   1:{},
-  2:{day:"Office-day minimum only. This near-empty list is the plan working, not you slacking.", evening:"Protect the evening together — or rest, if he\u2019s out. At most 30 minutes of low-energy business admin, never a required block."},
+  2:{day:"Office-day minimum only. This near-empty list is the plan working, not you slacking.", evening:"Protect the evening together — or rest, if you have it to yourself. At most 30 minutes of low-energy business admin, never a required block."},
   3:{},
   4:{day:"Office-day minimum only. Sports and hobby nights fit here without breaking anything.", evening:"Protect the end of the evening when he\u2019s home."},
   5:{},
@@ -672,9 +708,34 @@ const store = {
 
 // state
 let viewDay = new Date().getDay();
-let mode = store.get("st:mode","n");
-let tab = (function(){ const h = new Date().getHours(); return h<12 ? "morning" : (h<18 ? "day" : "evening"); })();
 const ISO = todayISO();
+let light = !!store.get("st:light:"+ISO, false);
+let mode = light ? "s" : "n";
+let tab = (function(){ const h = new Date().getHours(); return h<12 ? "morning" : (h<18 ? "day" : "evening"); })();
+
+/* ---- weekly movement quota ---- */
+const MOVEMENT_GOAL = 3;
+function weekKey(){
+  const d = new Date();
+  const sun = new Date(d.getTime() - d.getDay()*86400000);
+  return fmtISO(sun);
+}
+function movementLog(){ return store.get("st:move:"+weekKey(), []); }
+function logMovement(){
+  const l = movementLog(); l.push(ISO); store.set("st:move:"+weekKey(), l);
+}
+function undoMovement(){
+  const l = movementLog(); l.pop(); store.set("st:move:"+weekKey(), l);
+}
+
+/* ---- deferral: a task moves forward once, it never multiplies ---- */
+function deferrals(){ return store.get("st:defer:"+ISO, []); }
+function deferTask(id){
+  const tomorrow = fmtISO(new Date(Date.now()+86400000));
+  const list = store.get("st:defer:"+tomorrow, []);
+  if(list.indexOf(id)===-1){ list.push(id); store.set("st:defer:"+tomorrow, list); }
+  const c = checks(); c[id] = "moved"; store.set("st:checks:"+ISO, c);
+}
 
 function checks(){ return store.get("st:checks:"+ISO, {}); }
 function setCheck(id, val){
@@ -689,7 +750,7 @@ function setCheck(id, val){
   const kill = [];
   for(let i=0;i<localStorage.length;i++){
     const k = localStorage.key(i);
-    const m = k && k.match(/^st:(checks|intention|gate|meal):(\d{4}-\d{2}-\d{2})$/);
+    const m = k && k.match(/^st:(checks|intention|gate|meal|light|defer|move):(\d{4}-\d{2}-\d{2})$/);
     if(m && new Date(m[2]+"T00:00:00").getTime() < cutoff) kill.push(k);
   }
   kill.forEach(k=>store.del(k));
@@ -698,13 +759,36 @@ function setCheck(id, val){
 
 function visibleTasks(dayIdx){
   const zone = SAT_ZONES[Math.min(Math.ceil(new Date().getDate()/7),4)-1];
-  return MORNING_TASKS.concat(TASKS[dayIdx]||[]).concat(DAILY_TASKS).filter(t=>t.modes.includes(mode)).map(t=>{
+  let list = MORNING_TASKS.concat(TASKS[dayIdx]||[]).concat(DAILY_TASKS);
+  // tasks moved here from yesterday — they arrive once, in their usual window
+  if(dayIdx === new Date().getDay()){
+    const carried = deferrals();
+    if(carried.length){
+      const own = list.map(t=>t.id);
+      const all = MORNING_TASKS.concat(DAILY_TASKS);
+      Object.keys(TASKS).forEach(k=>{ TASKS[k].forEach(t=>all.push(t)); });
+      carried.forEach(id=>{
+        if(own.indexOf(id)===-1){
+          const t = all.find(x=>x.id===id);
+          if(t) list.push(Object.assign({},t,{core:false}));
+        }
+      });
+    }
+  }
+  return list.filter(t=>t.modes.includes(mode)).map(t=>{
     if(t.id==="sat-project") return Object.assign({},t,{detail:zone});
     return t;
   });
 }
 function coreIds(dayIdx){
-  const ids = visibleTasks(dayIdx).filter(t=>t.core).map(t=>t.id);
+  const lateStart = (dayIdx === new Date().getDay()) && new Date().getHours() >= 11;
+  const c = (dayIdx === new Date().getDay()) ? checks() : {};
+  const ids = visibleTasks(dayIdx).filter(t=>{
+    if(!t.core) return false;
+    // a morning practice missed before the day began doesn't count against the day
+    if(lateStart && t.when==="morning" && !c[t.id]) return false;
+    return true;
+  }).map(t=>t.id);
   ids.push("closing-shift");
   return ids;
 }
@@ -813,16 +897,39 @@ function checkSVG(){
 }
 
 function taskHTML(t, checked, disabled, laterTag){
+  const moved = checked === "moved";
+  const done = checked === true;
   const isLater = !!laterTag && !checked;
-  return '<label class="task'+(checked?" checked":"")+(disabled?" disabled":"")+(t.optional?" optional":"")+(isLater?" later":"")+'" data-task="'+t.id+'">'
-    +'<input type="checkbox"'+(checked?" checked":"")+(disabled?" disabled":"")+'>'
+  const carried = (deferrals().indexOf(t.id) !== -1);
+  return '<label class="task'+(done?" checked":"")+(moved?" moved":"")+(disabled?" disabled":"")+(t.optional?" optional":"")+(isLater?" later":"")+'" data-task="'+t.id+'">'
+    +'<input type="checkbox"'+(done?" checked":"")+(disabled||moved?" disabled":"")+'>'
     +'<span class="box">'+checkSVG()+'</span>'
     +'<span class="body"><span class="label">'+t.label
     +(t.core?'<span class="chip core">core</span>':(t.optional?'<span class="chip opt">optional</span>':""))
     +(isLater?'<span class="chip time">'+laterTag+'</span>':"")
+    +(carried?'<span class="chip moved">carried over</span>':"")
     +'</span>'
     +(t.detail?'<span class="detail" style="display:block">'+t.detail+'</span>':"")
-    +'</span></label>';
+    +(moved?'<span class="detail movednote">Moved to tomorrow. It does not multiply.</span>':"")
+    +'</span>'
+    +((!disabled && !done && !moved) ? '<button class="deferbtn" data-defer="'+t.id+'" title="Move to tomorrow" aria-label="Move to tomorrow">\u2192</button>' : "")
+    +'</label>';
+}
+
+function movementHTML(isToday){
+  const done = movementLog().length;
+  const pips = [];
+  for(let i=0;i<MOVEMENT_GOAL;i++){
+    pips.push('<span class="pip'+(i<done?" filled":"")+'"></span>');
+  }
+  return '<div class="card movecard"><div class="eyebrow sage">Movement this week</div>'
+    + '<div class="pips">'+pips.join("")+'<span class="pipcount">'+done+' of '+MOVEMENT_GOAL+'</span></div>'
+    + '<div class="sub" style="margin-top:8px">Any session counts — a workout, a walk, a video, ten minutes on the floor. Log it whenever it happens; the week decides, not the calendar.</div>'
+    + (isToday ? '<div class="mealbtns">'
+        + (done<MOVEMENT_GOAL+3 ? '<button id="move-log">Log a session</button>' : "")
+        + (done>0 ? '<button id="move-undo">Undo</button>' : "")
+        + '</div>' : "")
+    + '</div>';
 }
 
 function devotionalHTML(dev){
@@ -921,12 +1028,12 @@ function render(opts){
     '<button data-day="'+i+'" class="'+(i===new Date().getDay()?"istoday ":"")+(i===viewDay?"viewing":"")+'" aria-label="'+DAY_NAMES[i]+'">'+L+'</button>'
   ).join("")+'</div>';
 
-  // mode toggle
-  html += '<div class="modes">'
-    + '<button data-mode="n" class="'+(mode==="n"?"on":"")+'">Normal</button>'
-    + '<button data-mode="b" class="'+(mode==="b"?"on":"")+'">Busy</button>'
-    + '<button data-mode="s" class="'+(mode==="s"?"on":"")+'">Survival</button>'
-    + '</div><div class="modenote">'+MODE_NOTES[mode]+'</div>';
+  // lighten today
+  html += '<div class="lighten'+(light?" on":"")+'"><button id="light-btn">'
+    + (light?"Lightened for today":"Lighten today")+'</button>'
+    + '<span class="lightnote">'+(light
+        ? "Essentials only: dishes, laundry, trash, bathrooms, food-safe floors. Back to normal tomorrow."
+        : "For the days that ask more of you than they give.")+'</span></div>';
 
   if(!isToday){
     html += '<div class="preview-banner">You\u2019re previewing '+DAY_NAMES[viewDay]+'. Checks live only on today.</div>';
@@ -953,13 +1060,20 @@ function render(opts){
   if(tab==="morning"){
     if(isToday && intention) html += '<div class="intent-echo">\u201C'+intention+'\u201D</div>';
     html += devotionalHTML(pick(DEVOTIONALS,0));
-    html += '<div class="section-label">Begin the day</div>';
-    tasks.filter(t=>t.when==="morning").forEach(t=>{ html += taskHTML(t, !!c[t.id], !isToday); });
+    const lateStart = isToday && new Date().getHours() >= 11;
+    const anyMorningDone = MORNING_TASKS.some(t=>c[t.id]);
+    if(lateStart && !anyMorningDone){
+      html += '<div class="section-label">Begin the day</div>';
+      html += '<div class="gentle-note">The morning practices have passed for today — they will be here tomorrow. Nothing to confess.</div>';
+    } else {
+      html += '<div class="section-label">Begin the day</div>';
+      tasks.filter(t=>t.when==="morning").forEach(t=>{ html += taskHTML(t, c[t.id], !isToday); });
+    }
     const todayMeal = mealFor(dateForViewDay());
     if(todayMeal && !todayMeal.skip && todayMeal.morningPrep){
-      html += taskHTML({id:"m-crock", label:todayMeal.morningPrep, detail:"Five minutes now buys back the whole evening."}, !!c["m-crock"], !isToday);
+      html += taskHTML({id:"m-crock", label:todayMeal.morningPrep, detail:"Five minutes now buys back the whole evening."}, c["m-crock"], !isToday);
     }
-    html += '<div class="gentle-note">When breakfast comes, lead with protein — it makes for a steadier morning than starting sweet or skipping. Coffee tastes better after the meds buffer anyway.</div>';
+    html += '<div class="gentle-note">When breakfast comes, lead with protein — it makes for a steadier morning than starting sweet or skipping.</div>';
   }
 
   if(tab==="day"){
@@ -982,20 +1096,21 @@ function render(opts){
       if(w.id==="w2"){
         if(notes.day) html += '<div class="gentle-note">'+notes.day+'</div>';
         if(wTasks.length){
-          wTasks.forEach(t=>{ html += taskHTML(t, !!c[t.id], !isToday, laterTag); });
+          wTasks.forEach(t=>{ html += taskHTML(t, c[t.id], !isToday, laterTag); });
         } else if(!wfh){
           html += '<div class="gentle-note">At the office — nothing here belongs to you right now.</div>';
         } else {
           html += '<div class="gentle-note">Nothing scheduled — the lightness is on purpose.</div>';
         }
+        html += movementHTML(isToday);
       }
 
       if(w.id==="w3"){
         html += supperHTML(isToday);
-        wTasks.forEach(t=>{ html += taskHTML(t, !!c[t.id], !isToday, laterTag); });
+        wTasks.forEach(t=>{ html += taskHTML(t, c[t.id], !isToday, laterTag); });
         // daily supplements
         const suppTask = tasks.find(t=>t.id==="supp");
-        if(suppTask) html += taskHTML(suppTask, !!c["supp"], !isToday, laterTag);
+        if(suppTask) html += taskHTML(suppTask, c["supp"], !isToday, laterTag);
         // periodic stock glance (every third day)
         if(daySeed()%3===0){
           const item = STOCK_CHECKS[Math.floor(daySeed()/3)%STOCK_CHECKS.length];
@@ -1004,7 +1119,7 @@ function render(opts){
                + '<div class="sub" style="margin-top:6px">A 30-second glance, not a project.</div></div>';
         }
         // closing shift ritual card
-        const csChecked = !!c["closing-shift"];
+        const csChecked = c["closing-shift"];
         html += '<div class="card" style="padding:0;overflow:hidden">'
           + taskHTML({id:"closing-shift", label:CLOSING_SHIFT.label, detail:CLOSING_SHIFT.detail, core:true}, csChecked, !isToday, laterTag).replace('class="task','style="border:0;border-radius:0;margin:0" class="task')
           + '<div style="padding:0 16px 14px">'
@@ -1016,7 +1131,7 @@ function render(opts){
       if(w.id==="w4"){
         if(notes.evening) html += '<div class="gentle-note">'+notes.evening+'</div>';
         if(wTasks.length){
-          wTasks.forEach(t=>{ html += taskHTML(t, !!c[t.id], !isToday, laterTag); });
+          wTasks.forEach(t=>{ html += taskHTML(t, c[t.id], !isToday, laterTag); });
         } else {
           html += '<div class="gentle-note">Nothing after bedtime tonight — rest is the assignment.</div>';
         }
@@ -1084,10 +1199,29 @@ function wire(isToday){
   document.querySelectorAll(".daydots button").forEach(b=>{
     b.addEventListener("click", ()=>{ viewDay = +b.dataset.day; render({keepScroll:true}); });
   });
-  // modes
-  document.querySelectorAll(".modes button").forEach(b=>{
-    b.addEventListener("click", ()=>{ mode = b.dataset.mode; store.set("st:mode",mode); render({keepScroll:true}); });
+  // lighten today
+  const lb = document.getElementById("light-btn");
+  if(lb){
+    lb.addEventListener("click", ()=>{
+      light = !light;
+      store.set("st:light:"+ISO, light);
+      mode = light ? "s" : "n";
+      render({keepScroll:true});
+    });
+  }
+  // defer a task to tomorrow (once — it never stacks)
+  document.querySelectorAll("[data-defer]").forEach(b=>{
+    b.addEventListener("click", e=>{
+      e.preventDefault(); e.stopPropagation();
+      deferTask(b.dataset.defer);
+      render({keepScroll:true});
+    });
   });
+  // movement log
+  const mv = document.getElementById("move-log");
+  if(mv) mv.addEventListener("click", ()=>{ logMovement(); render({keepScroll:true}); });
+  const mu = document.getElementById("move-undo");
+  if(mu) mu.addEventListener("click", ()=>{ undoMovement(); render({keepScroll:true}); });
   // tabs — top bar and bottom navigation both carry data-tab
   document.querySelectorAll("[data-tab]").forEach(b=>{
     b.addEventListener("click", ()=>{ tab = b.dataset.tab; render(); });
@@ -1140,23 +1274,27 @@ function renderGate(){
   const seen = store.get("st:gate:"+ISO,false);
   if(seen) return;
   const hour = new Date().getHours();
+  const isMorning = hour < 11;
   const greeting = hour<12 ? "Good morning, Sunshine" : (hour<17 ? "Good afternoon, Mama" : "Good evening, Mama");
+  const subline = isMorning ? "begin before the busy begins"
+    : (hour<17 ? "the day is already moving \u2014 step in where it is" : "the day is nearly done \u2014 come in gently");
   const dev = pick(DEVOTIONALS,0);
   const c = checks();
   const dateStr = new Date().toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"});
+  const intentLabel = isMorning ? "Today, I want to be\u2026" : "For what\u2019s left of today, I want to be\u2026";
 
   const root = $("#gate-root");
   root.innerHTML = '<div class="gate"><div class="gate-inner">'
     + '<div class="greet serif">'+greeting+'.</div>'
-    + '<div class="gdate">'+dateStr+' \u00B7 begin before the busy begins</div>'
+    + '<div class="gdate">'+dateStr+' \u00B7 '+subline+'</div>'
     + '<div class="gverse"><div class="verse serif" style="margin-top:0">\u201C'+dev.text+'\u201D</div>'
     + '<div class="verse-ref">'+dev.ref+'</div></div>'
-    + '<div class="steps">'
-    + MORNING_TASKS.map(t=>taskHTML(t, !!c[t.id], false)).join("")
-    + '</div>'
-    + '<div class="intent"><label for="gate-intent">Today, I want to be\u2026</label>'
+    + (isMorning
+        ? '<div class="steps">'+MORNING_TASKS.map(t=>taskHTML(t, c[t.id], false)).join("")+'</div>'
+        : '<div class="latenote">However this day started, it is still yours from here.</div>')
+    + '<div class="intent"><label for="gate-intent">'+intentLabel+'</label>'
     + '<input id="gate-intent" placeholder="present \u00B7 patient \u00B7 unhurried\u2026" autocomplete="off"></div>'
-    + '<button class="begin" id="gate-begin">Begin the day</button>'
+    + '<button class="begin" id="gate-begin">'+(isMorning?"Begin the day":"Step into the day")+'</button>'
     + '<button class="skip" id="gate-skip">skip for now</button>'
     + '</div></div>';
 
@@ -1174,7 +1312,8 @@ function renderGate(){
     }
     store.set("st:gate:"+ISO, true);
     root.innerHTML = "";
-    tab = "morning";
+    const h = new Date().getHours();
+    tab = h<11 ? "morning" : (h<18 ? "day" : "evening");
     render();
   };
   $("#gate-begin").addEventListener("click", ()=>close(true));
